@@ -10,4 +10,4 @@ The code below is MIT licensed, the fonts are under the SIL Open Font License 1.
 
 ## Fonts
 
-Covered By Your Grace, Sometype Mono and Plus Jakarta Sans, installed from npm through [Fontsource](https://fontsource.org).
+Boogaloo (modified and renamed Papan Miring, as its licence asks), Sometype Mono and Plus Jakarta Sans, installed from npm through [Fontsource](https://fontsource.org).

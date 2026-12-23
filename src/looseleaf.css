@@ -5,7 +5,7 @@
 
 @theme inline {
     --font-hand: "Plus Jakarta Sans", system-ui, sans-serif;
-    --font-script: "Covered By Your Grace", cursive;
+    --font-script: "Papan Miring", cursive;
     --font-type: "Plus Jakarta Sans", system-ui, sans-serif;
     --color-background: var(--background);
     --color-foreground: var(--foreground);

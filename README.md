@@ -63,7 +63,7 @@ npm run build
 
 ## Look
 
-Kraft paper, thin black lines and an orange active tab follow the palette of [tuku.coffee](https://www.tuku.coffee/en). Tuku's own typefaces, logo and photos are not used. The lettering is Covered By Your Grace, prices are set in Sometype Mono and body text in Plus Jakarta Sans.
+Kraft paper, thin black lines and an orange active tab follow the palette of [tuku.coffee](https://www.tuku.coffee/en). Tuku's own typefaces, logo and photos are not used. Headings are set in Papan Miring, a narrower copy of Boogaloo slanted by 10 degrees (`design/font/miring.py`), prices are set in Sometype Mono and body text in Plus Jakarta Sans.
 
 ## About the data
 

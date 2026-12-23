@@ -36,7 +36,7 @@ export function MenuPelanggan({ k, meja }: { k: Keranjang; meja: string }) {
 
       <div className="badan">
         <main>
-          <h2 className="sr-only">Menu</h2>
+          <h2 className="judul-menu">Daftar menu</h2>
           <div className="kategori" role="group" aria-label="Kategori menu">
             {KATEGORI.map((c) => (
               <button key={c} type="button" aria-pressed={c === kategori} onClick={() => setKategori(c)}>{c}</button>
