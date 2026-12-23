@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/alfa-slab-one": "^5.3.1",
-    "@fontsource/barlow": "^5.3.1",
-    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/covered-by-your-grace": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/sometype-mono": "^5.3.1",
     "@lucasmarkes/hairline": "^0.5.1",
     "@radix-ui/react-slot": "^1.5.4",
     "clsx": "^2.1.1",

@@ -24,7 +24,7 @@ function Catatan({ menu, k }: { menu: Menu; k: Keranjang }) {
   return (
     <label className="catatan">
       <span>Catatan buat kasir</span>
-      <input type="text" maxLength={60} autoComplete="off" placeholder={menu.kategori === "Cemilan" ? "dibungkus terpisah" : "less sugar"} value={k.catatan[menu.id] ?? ""} onChange={(e) => k.tulisCatatan(menu.id, e.target.value)} />
+      <input type="text" maxLength={60} autoComplete="off" placeholder={menu.kategori === "Tukudapan" ? "dibungkus terpisah" : "less sugar"} value={k.catatan[menu.id] ?? ""} onChange={(e) => k.tulisCatatan(menu.id, e.target.value)} />
     </label>
   )
 }
@@ -76,7 +76,7 @@ export function KartuMenu({ menu, k }: { menu: Menu; k: Keranjang }) {
   )
 }
 
-/** Menu yang paling sering dipesan di laporan contoh: gelasnya bisa dibongkar. */
+/** Menu andalan: gelasnya bisa dibongkar. */
 export function KartuAndalan({ menu, k }: { menu: Menu; k: Keranjang }) {
   return (
     <Paper stock="card" tilt={false} className="andalan">
@@ -87,7 +87,7 @@ export function KartuAndalan({ menu, k }: { menu: Menu; k: Keranjang }) {
             <Harga n={menu.harga} />
           </div>
         }
-        tengah={<Gambar figur={FIGUR["es-kopi-susu"]} diam="Coba sentuh gelasnya" className="gambar gambar-gelas" />}
+        tengah={<Gambar figur={FIGUR["es-kopi-susu-tetangga"]} diam="Coba sentuh gelasnya" className="gambar gambar-gelas" />}
         judulLaci="Isi dan catatan"
         laci={
           <>
@@ -97,7 +97,7 @@ export function KartuAndalan({ menu, k }: { menu: Menu; k: Keranjang }) {
         }
         bawah={
           <div className="muka-bawah">
-            <span className="ket">Paling sering dipesan</span>
+            <span className="ket">Andalan tetangga</span>
             <Jumlah menu={menu} k={k} />
           </div>
         }

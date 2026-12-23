@@ -6,7 +6,7 @@ import { FIGUR } from "@/figures"
 import jamRamai from "@/figures/jam-ramai"
 import { angka, rupiah } from "./data"
 import { Gambar } from "./Gambar"
-import { HARI, JAM, KALI_SORE, MINGGU_INI, PENJUALAN, PESANAN_JAM, RATA_PORSI, RATA_UNTUNG, type Penjualan } from "./data-laporan"
+import { HARI, JAM, KALI_SORE, MINGGU_INI, PENJUALAN, PESANAN_JAM, RATA_PORSI, RATA_UNTUNG } from "./data-laporan"
 import { usePesanan } from "./pesanan"
 
 const pekat = (v: number) => (v >= 16 ? 5 : v >= 12 ? 4 : v >= 9 ? 3 : v >= 6 ? 2 : 1)
@@ -40,18 +40,18 @@ function JamRamai() {
 
 /* Sumbu mulai dari 25 porsi dan Rp 3.000 supaya titiknya tidak berdesakan di satu pojok. */
 const X = (v: number) => 56 + ((v - 25) / 115) * 444
-const Y = (v: number) => 290 - ((v - 3000) / 13500) * 270
-const LETAK: Record<string, [number, number, "start" | "middle" | "end"]> = {
-  "es-kopi-susu": [8, -16, "end"], "kopi-tubruk": [12, 5, "start"], americano: [12, 5, "start"], "matcha-latte": [16, 6, "start"],
-  "teh-tarik": [13, 5, "start"], "pisang-goreng": [12, 5, "start"], "roti-bakar": [12, 14, "start"], "nasi-goreng": [-6, -14, "start"],
+const Y = (v: number) => 290 - ((v - 3000) / 15000) * 270
+const LETAK: Record<string, [string, number, number, "start" | "middle" | "end"]> = {
+  "es-kopi-susu-tetangga": ["Es Kopi Susu", 8, -16, "end"], "kopi-hitam-tetangga": ["Kopi Hitam", 12, 0, "start"], "kopi-filter": ["Kopi Filter", 16, 6, "start"],
+  "earl-grey-milk-tea": ["Earl Grey", 12, 5, "start"], "es-teh-remon": ["Teh Remon", 12, 10, "start"], "donat-kampoeng": ["Donat", 12, 5, "start"],
+  "bolu-gula-aren": ["Bolu", -2, -13, "middle"], onigiri: ["Onigiri", 12, 5, "start"], "lumpia-ayam": ["Lumpia", 12, 10, "start"],
 }
-const pendek = (p: Penjualan) => p.menu.nama.split(" ").slice(0, p.menu.id === "es-kopi-susu" ? 3 : 2).join(" ")
 
 function LarisUntung() {
   return (
     <section aria-labelledby="h-untung">
       <h2 id="h-untung">Laris belum tentu untung</h2>
-      <p>Matcha Latte untung {rupiah(14500)} per porsi, tapi cuma laku 41 seminggu.</p>
+      <p>Kopi Filter untung {rupiah(15500)} per porsi, tapi cuma laku 36 seminggu.</p>
       <svg viewBox="0 0 520 336" className="sebar" role="img" aria-label="Sebaran menu menurut porsi terjual dan untung per porsi. Angkanya ada di tabel di bawah.">
         <rect x="56" y="20" width="444" height="270" fill="#fff" stroke="#141414" strokeWidth="2" />
         <line x1={X(RATA_PORSI)} x2={X(RATA_PORSI)} y1="20" y2="290" className="sebar-rata" />
@@ -61,11 +61,11 @@ function LarisUntung() {
         <text x="278" y="330" textAnchor="middle" className="sebar-judul">Porsi terjual seminggu</text>
         <text x="64" y="38" className="sebar-judul">Untung per porsi</text>
         {PENJUALAN.map((p) => {
-          const [dx, dy, a] = LETAK[p.menu.id], sorot = p.menu.id === "matcha-latte"
+          const [nama, dx, dy, a] = LETAK[p.menu.id], sorot = p.menu.id === "kopi-filter"
           return (
             <g key={p.menu.id} data-sorot={sorot ? "" : undefined}>
               <circle cx={X(p.porsi)} cy={Y(p.untung)} r={sorot ? 10 : 7}><title>{`${p.menu.nama}: ${p.porsi} porsi, untung ${rupiah(p.untung)}`}</title></circle>
-              <text x={X(p.porsi) + dx} y={Y(p.untung) + dy} textAnchor={a}>{pendek(p)}</text>
+              <text x={X(p.porsi) + dx} y={Y(p.untung) + dy} textAnchor={a}>{nama}</text>
             </g>
           )
         })}
@@ -96,10 +96,10 @@ export default function Laporan() {
     <main className="halaman laporan">
       <div className="lap-kepala">
         <div>
-          <h1>Matcha Latte jarang dipesan, padahal untung per porsinya paling besar</h1>
-          <p className="ajakan">Laporan mingguan. Angkanya contoh, bukan catatan kafe sungguhan.</p>
+          <h1>Kopi Filter jarang dipesan, padahal untung per porsinya paling besar</h1>
+          <p className="simulasi"><b>Simulasi</b> Semua angka mingguan di sini karangan, bukan data Toko Kopi Tuku.</p>
         </div>
-        <Gambar figur={FIGUR["matcha-latte"]} diam="41 porsi seminggu" className="gambar gambar-matcha" />
+        <Gambar figur={FIGUR["kopi-filter"]} diam="36 porsi seminggu" className="gambar gambar-temuan" />
       </div>
 
       <dl className="ringkas">
@@ -117,9 +117,9 @@ export default function Laporan() {
       <section aria-labelledby="h-saran" className="saran">
         <h2 id="h-saran">Coba minggu depan</h2>
         <ul>
-          <Paper as="li" stock="card" tape="top" tilt={-1.4}><h3>Naikkan Matcha Latte</h3><p>Taruh di urutan atas menu, atau jual sepaket dengan Pisang Goreng.</p></Paper>
+          <Paper as="li" stock="card" tape="top" tilt={-1.4}><h3>Naikkan Kopi Filter</h3><p>Taruh di urutan atas menu, atau jual sepaket dengan Bolu Gula Aren.</p></Paper>
           <Paper as="li" stock="card" tape="top" tilt={0.9}><h3>Tambah orang di akhir pekan</h3><p>Sabtu dan Minggu jam 15 sampai 19, pesanannya {KALI_SORE.toLocaleString("id-ID", { maximumFractionDigits: 1 })} kali hari biasa.</p></Paper>
-          <Paper as="li" stock="card" tape="top" tilt={-0.6}><h3>Tinjau harga Pisang Goreng</h3><p>Laku 88 porsi, untungnya cuma {rupiah(4500)}. Naik {rupiah(2000)} masih di bawah Roti Bakar.</p></Paper>
+          <Paper as="li" stock="card" tape="top" tilt={-0.6}><h3>Tinjau harga Donat Kampoeng</h3><p>Laku 118 porsi, untungnya cuma {rupiah(3500)}. Naik {rupiah(1000)} masih di bawah Bolu Gula Aren.</p></Paper>
         </ul>
       </section>
     </main>

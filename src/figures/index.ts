@@ -1,21 +1,23 @@
-import americano from "./americano"
+import boluGulaAren from "./bolu-gula-aren"
+import donatKampoeng from "./donat-kampoeng"
+import earlGrey from "./earl-grey-milk-tea"
+import esTehRemon from "./es-teh-remon"
 import gelas from "./gelas"
-import kopiTubruk from "./kopi-tubruk"
-import matchaLatte from "./matcha-latte"
-import nasiGoreng from "./nasi-goreng"
-import pisangGoreng from "./pisang-goreng"
-import rotiBakar from "./roti-bakar"
-import tehTarik from "./teh-tarik"
+import kopiFilter from "./kopi-filter"
+import kopiHitam from "./kopi-hitam-tetangga"
+import lumpiaAyam from "./lumpia-ayam"
+import onigiri from "./onigiri"
 
 /** Gambar tiap menu, dicari pakai id menunya. */
 export const FIGUR = {
-  "es-kopi-susu": gelas,
-  "kopi-tubruk": kopiTubruk,
-  americano,
-  "matcha-latte": matchaLatte,
-  "teh-tarik": tehTarik,
-  "pisang-goreng": pisangGoreng,
-  "roti-bakar": rotiBakar,
-  "nasi-goreng": nasiGoreng,
+  "es-kopi-susu-tetangga": gelas,
+  "kopi-hitam-tetangga": kopiHitam,
+  "kopi-filter": kopiFilter,
+  "earl-grey-milk-tea": earlGrey,
+  "es-teh-remon": esTehRemon,
+  "donat-kampoeng": donatKampoeng,
+  "bolu-gula-aren": boluGulaAren,
+  onigiri,
+  "lumpia-ayam": lumpiaAyam,
 }
 export type IdMenu = keyof typeof FIGUR

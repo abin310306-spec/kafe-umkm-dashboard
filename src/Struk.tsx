@@ -84,7 +84,7 @@ export function Struk({ k, meja }: { k: Keranjang; meja: string }) {
       const p = k.struk
       return (
         <Receipt tilt={false} className="struk">
-          <ReceiptHeader><span>Kafe Contoh</span><span>{p.meja}, jam {jam(p.masuk)}</span></ReceiptHeader>
+          <ReceiptHeader><span>Kopi Tuku</span><span>{p.meja}, jam {jam(p.masuk)}</span></ReceiptHeader>
           <p className="struk-no">Pesanan #{p.no}</p>
           <Lacak tahap={p.tahap} />
           <DaftarItem item={p.item} />
@@ -94,7 +94,7 @@ export function Struk({ k, meja }: { k: Keranjang; meja: string }) {
           <Galat k={k} />
           <Ubah p={p} k={k} jaga={jaga} />
           <Berjalan k={k} jaga={jaga} kecuali={p.no} />
-          <ReceiptFooter>Pesanan contoh, cuma tersimpan di browser ini.</ReceiptFooter>
+          <ReceiptFooter>Konsep tidak resmi. Pesanan cuma tersimpan di browser ini.</ReceiptFooter>
         </Receipt>
       )
     }
@@ -102,7 +102,7 @@ export function Struk({ k, meja }: { k: Keranjang; meja: string }) {
     if (!k.baris.length) {
       return (
         <Receipt tilt={false} className="struk">
-          <ReceiptHeader><span>Kafe Contoh</span><span>{meja}</span></ReceiptHeader>
+          <ReceiptHeader><span>Kopi Tuku</span><span>{meja}</span></ReceiptHeader>
           <Basket className="gambar gambar-keranjang" aria-label="Keranjang kawat yang masih kosong" />
           <p className="kosong"><b>{k.berjalan.length ? "Mau nambah?" : "Belum ada pesanan."}</b><br />Tekan + di kartu menu.</p>
           <Galat k={k} />
@@ -114,7 +114,7 @@ export function Struk({ k, meja }: { k: Keranjang; meja: string }) {
     const mengirim = k.status === "mengirim"
     return (
       <Receipt tilt={false} className="struk">
-        <ReceiptHeader><span>Kafe Contoh</span><span>{meja}</span></ReceiptHeader>
+        <ReceiptHeader><span>Kopi Tuku</span><span>{meja}</span></ReceiptHeader>
         <DaftarItem item={k.baris.map((b) => ({ id: b.menu.id, jumlah: b.jumlah, catatan: b.catatan }))} />
         <p className="total"><span>Total</span><span><RollingNumber value={k.total} format={rupiah} /></span></p>
         <Galat k={k} />

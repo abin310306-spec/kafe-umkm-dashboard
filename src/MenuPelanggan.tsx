@@ -5,7 +5,7 @@ import {
   FamilyDrawerOverlay, FamilyDrawerPortal, FamilyDrawerRoot, FamilyDrawerTitle, FamilyDrawerDescription,
 } from "@/components/ui/family-drawer"
 import { RollingNumber } from "@/components/ui/rolling-number"
-import gerobak from "@/figures/gerobak"
+import toko from "@/figures/toko"
 import { ANDALAN, KATEGORI, MENU, rupiah, type Kategori } from "./data"
 import { Gambar } from "./Gambar"
 import { KartuAndalan, KartuMenu } from "./KartuMenu"
@@ -27,11 +27,11 @@ export function MenuPelanggan({ k, meja }: { k: Keranjang; meja: string }) {
     <div className="halaman">
       <header className="kepala">
         <div>
-          <h1 tabIndex={-1}>Kafe Contoh</h1>
+          <h1 tabIndex={-1}>Kopi Tuku</h1>
           <p className="meja">{meja}</p>
-          <p className="ajakan">Pilih dari sini, kirim ke kasir, tunggu di meja.</p>
+          <p className="ajakan">Halo, Tetangga! Pilih dari sini, kirim ke kasir, tunggu di meja.</p>
         </div>
-        <Gambar figur={gerobak} diam="Coba sentuh gerobaknya" className="gambar gambar-gerobak" />
+        <Gambar figur={toko} diam="Coba sentuh tokonya" className="gambar gambar-toko" />
       </header>
 
       <div className="badan">

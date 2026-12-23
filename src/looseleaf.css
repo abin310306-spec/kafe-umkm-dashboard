@@ -4,9 +4,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-hand: "Barlow", system-ui, sans-serif;
-    --font-script: "Alfa Slab One", serif;
-    --font-type: "Barlow", system-ui, sans-serif;
+    --font-hand: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-script: "Covered By Your Grace", cursive;
+    --font-type: "Plus Jakarta Sans", system-ui, sans-serif;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -123,7 +123,7 @@
     --animate-wipe: ll-wipe var(--ll-dur-draw) var(--ll-ease-out) both;
     --animate-boil: ll-boil var(--ll-dur-boil) steps(3) infinite;
     --font-sans: var(--font-hand);
-    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-mono: "Sometype Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --ll-code-punct: var(--ll-code-punct);
     --ll-code-variable: var(--ll-code-variable);
     --ll-code-attr: var(--ll-code-attr);

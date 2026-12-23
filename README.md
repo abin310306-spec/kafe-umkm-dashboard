@@ -1,8 +1,8 @@
-# Kafe UMKM: order system and owner dashboard
+# Kopi Tuku concept: order system and owner dashboard
 
-A small web system for an independent café. Customers order from their phone through a QR code on the table. The cashier works from one queue screen. The owner gets a dashboard that shows which menu items make money and which only make work.
+A small web system for a neighbourhood coffee shop, styled after Toko Kopi Tuku. Customers order from their phone through a QR code on the table. The cashier works from one queue screen. The owner gets a dashboard that shows which menu items make money and which only make work.
 
-> **Status:** in progress. This is a self-initiated concept project. No real café is involved yet, and every number on screen is **sample data** written by hand for the concept.
+> **Status:** in progress. This is an **unofficial, self-initiated portfolio concept**. It is not made by, endorsed by or affiliated with Toko Kopi Tuku, and the name belongs to its owner. Every order, sales figure and margin on screen is **simulated**.
 
 ## The problem
 
@@ -42,7 +42,7 @@ The first static concept is kept in `design/` for comparison.
 ## How it is built
 
 - `src/`: React, TypeScript and Vite. Demo orders are kept in the browser's `localStorage`, so the menu works without a server.
-- `src/figures/`: the 3D line drawings (the coffee cart, all eight menu items, the till and the busy-hour pillars), drawn for this project on the Hairline engine.
+- `src/figures/`: the 3D line drawings (the shop, all nine menu items, the till and the busy-hour pillars), drawn for this project on the Hairline engine.
 - `R/` (planned): base R scripts that generate the synthetic transactions, clean them and run the analysis. Output is JSON.
 
 Paper components, drawing engine and motion pieces come from open source projects, listed in [THIRD_PARTY.md](THIRD_PARTY.md).
@@ -53,6 +53,12 @@ npm run dev     # http://localhost:5175
 npm run build
 ```
 
+## Look
+
+Kraft paper, thin black lines and an orange active tab follow the palette of [tuku.coffee](https://www.tuku.coffee/en). Tuku's own typefaces, logo and photos are not used. The lettering is Covered By Your Grace, prices are set in Sometype Mono and body text in Plus Jakarta Sans.
+
 ## About the data
 
-The menu, prices and orders and report figures shown today are samples. The dashboard will later use synthetic transactions: 90 days, about 20 menu items, with morning and late-afternoon peaks and busier weekends. They show how the analysis works. They say nothing about any real café.
+Item names and prices were noted in December 2026 from two third-party lists, [Kopi Bandung](https://www.kopibandung.com/2026/12/menu-kopi-tuku.html) and [Nona Belanja](https://nonabelanja.com/menu-kopi-tuku/), keeping only items where both agree. They may be out of date. The "what's in it" lines are inferred from names and photos and are not recipes or allergen information.
+
+Orders and report figures are made up and say nothing about how Toko Kopi Tuku sells. The dashboard will later use synthetic transactions: 90 days, about 20 menu items, with morning and late-afternoon peaks and busier weekends. They show how the analysis works.

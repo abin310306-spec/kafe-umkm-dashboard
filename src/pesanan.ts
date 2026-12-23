@@ -9,7 +9,7 @@ export type Tahap = (typeof TAHAP)[number]
 export type Item = { id: string; jumlah: number; catatan: string }
 export type Pesanan = { no: number; meja: string; item: Item[]; total: number; masuk: number; tahap: Tahap; diubah: number }
 
-const KUNCI = "kafe-contoh:pesanan-2"
+const KUNCI = "kopi-tuku-konsep:pesanan"
 const MENIT = 60_000
 
 export const menuDari = (id: string): Menu | undefined => MENU.find((m) => m.id === id)
@@ -21,10 +21,10 @@ function contoh(): Pesanan[] {
   const t = Date.now()
   const buat = (no: number, meja: string, lalu: number, tahap: Tahap, item: Item[]): Pesanan => ({ no, meja, item, total: hitung(item), masuk: t - lalu * MENIT, tahap, diubah: t - lalu * MENIT })
   return [
-    buat(13, "Meja 09", 24, "diantar", [{ id: "nasi-goreng", jumlah: 2, catatan: "satu gak pedas" }, { id: "teh-tarik", jumlah: 2, catatan: "" }]),
-    buat(14, "Meja 02", 12, "dibuat", [{ id: "kopi-tubruk", jumlah: 2, catatan: "" }, { id: "pisang-goreng", jumlah: 1, catatan: "" }]),
-    buat(15, "Meja 07", 6, "baru", [{ id: "americano", jumlah: 1, catatan: "tanpa gula" }]),
-    buat(16, "Bawa pulang", 2, "baru", [{ id: "es-kopi-susu", jumlah: 3, catatan: "" }]),
+    buat(13, "Meja 09", 24, "diantar", [{ id: "onigiri", jumlah: 2, catatan: "tolong dipotong" }, { id: "es-teh-remon", jumlah: 2, catatan: "" }]),
+    buat(14, "Meja 02", 12, "dibuat", [{ id: "kopi-filter", jumlah: 1, catatan: "" }, { id: "donat-kampoeng", jumlah: 3, catatan: "" }]),
+    buat(15, "Meja 07", 6, "baru", [{ id: "kopi-hitam-tetangga", jumlah: 1, catatan: "tanpa gula" }]),
+    buat(16, "Bawa pulang", 2, "baru", [{ id: "es-kopi-susu-tetangga", jumlah: 3, catatan: "" }]),
   ]
 }
 

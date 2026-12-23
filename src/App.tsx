@@ -27,7 +27,7 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    document.title = `Kafe Contoh · ${LAYAR[layar].judul}`
+    document.title = `Kopi Tuku (konsep) · ${LAYAR[layar].judul}`
     if (pertama.current) { pertama.current = false; return }
     window.scrollTo(0, 0)
   }, [layar])
@@ -35,7 +35,7 @@ export function App() {
   return (
     <>
       <nav className="peran" aria-label="Lihat sebagai">
-        <span aria-hidden="true">Lihat sebagai</span>
+        <span className="konsep">Konsep tidak resmi, bukan milik Toko Kopi Tuku</span>
         <ul>
           {LAYAR.map((l, i) => (
             <li key={l.hash}><a href={l.hash} aria-current={i === layar ? "page" : undefined}>{l.siapa}</a></li>
@@ -45,7 +45,7 @@ export function App() {
       <Suspense fallback={<p className="halaman memuat" role="status">Membuka layar...</p>}>
         {layar === 0 ? <MenuPelanggan k={k} meja={MEJA} /> : layar === 1 ? <Kasir /> : <Laporan />}
       </Suspense>
-      <footer className="halaman kaki">Proyek konsep pribadi. Nama kafe, menu, harga, pesanan dan angka laporan adalah data contoh.</footer>
+      <footer className="halaman kaki">Proyek konsep tidak resmi untuk portofolio, tidak berafiliasi dengan Toko Kopi Tuku. Harga dicatat dari daftar pihak ketiga, Desember 2026. Pesanan dan angka laporan adalah simulasi.</footer>
     </>
   )
 }

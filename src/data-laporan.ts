@@ -1,4 +1,4 @@
-/** Laporan mingguan contoh. Semua angka di sini karangan untuk konsep, bukan catatan kafe sungguhan. */
+/** Laporan mingguan SIMULASI. Semua angka penjualan, jam ramai dan untung di sini karangan, bukan data Toko Kopi Tuku. */
 import { MENU, type Menu } from "./data"
 
 export const HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
@@ -16,8 +16,9 @@ export const PESANAN_JAM = [
 
 /** id menu: [porsi terjual seminggu, untung per porsi]. */
 const JUALAN: Record<string, [number, number]> = {
-  "es-kopi-susu": [128, 9500], "kopi-tubruk": [96, 7000], americano: [54, 11000], "matcha-latte": [41, 14500],
-  "teh-tarik": [62, 8500], "pisang-goreng": [88, 4500], "roti-bakar": [47, 7500], "nasi-goreng": [38, 9000],
+  "es-kopi-susu-tetangga": [132, 11500], "kopi-hitam-tetangga": [58, 12000], "kopi-filter": [36, 15500],
+  "earl-grey-milk-tea": [47, 13500], "es-teh-remon": [64, 10500], "donat-kampoeng": [118, 3500],
+  "bolu-gula-aren": [76, 5500], onigiri: [41, 6000], "lumpia-ayam": [83, 4500],
 }
 
 export type Penjualan = { menu: Menu; porsi: number; untung: number; kelompok: string }

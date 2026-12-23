@@ -1,9 +1,9 @@
-/** Americano: a paper cup to take away, water under a shot of espresso. */
+/** Kopi hitam tetangga: a paper cup to take away, water under a shot of espresso. */
 import { naik, susun } from "./susun"
 
 export default susun({
-  name: "americano",
-  means: "Segelas americano bertutup, terpisah jadi air dan espresso.",
+  name: "kopi-hitam-tetangga",
+  means: "Segelas kopi hitam tetangga bertutup, terpisah jadi air dan espresso.",
   S: 2.3,
   frame: [[-28, 28, 0], [28, -28, 0], [22, 22, 0], [-20, -20, 96]],
   first: 1,
