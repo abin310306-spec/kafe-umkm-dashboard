@@ -39,6 +39,10 @@ Real payments, logins, ingredient stock and multiple branches.
 
 The first static concept is kept in `design/` for comparison.
 
+## Try the prototype
+
+Download [`design/prototipe/kopi-tuku.html`](design/prototipe/kopi-tuku.html) and open it in a browser. It is one file and needs no server or internet. The customer's phone sits next to the cashier and owner screens, so an order can be followed from the table to the report. Reloading starts it over. Rebuild it with `node design/prototipe/buat.mjs`.
+
 ## Figma and mockups
 
 - `design/figma/plugin/` builds 15 linked screens, 14 figure components, colour styles and text styles as native Figma layers. In Figma Desktop: **Plugins > Development > Import plugin from manifest**, pick `design/figma/plugin/manifest.json`, then run it in an empty file. Layers are placed by position, without auto layout.

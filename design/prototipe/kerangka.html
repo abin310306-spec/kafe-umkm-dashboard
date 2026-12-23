@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopi Tuku (konsep tidak resmi) · Prototipe</title>
+<style>
+  :root { --latar: #c0af90; --oranye: #ea9330; --krem: #f3ead2; --judul: "Papan Miring", "Trebuchet MS", sans-serif; --baca: "Plus Jakarta Sans", system-ui, sans-serif; --ketik: "Sometype Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; }
+  body { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--krem); color: #000; font: 400 16px/1.45 var(--baca); overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 10px 24px; background: #000; color: #fff; }
+  header :focus-visible { outline-color: #fff; }
+  h1 { font: 400 26px/1.1 var(--judul); text-transform: uppercase; }
+  .label { font: 400 14px/1.4 var(--ketik); }
+  .ulang { margin-left: auto; min-height: 44px; padding: 0 16px; border: 1.5px solid #fff; font-weight: 600; }
+  .ulang:hover { background: #333; }
+
+  main { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px 32px; padding: 14px 24px 20px; }
+  .langkah { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; padding: 0; border: 1.5px solid #000; background: #fff; }
+  .langkah li + li { border-left: 1.5px solid #000; }
+  .langkah button { display: flex; align-items: center; gap: 10px; width: 100%; height: 100%; min-height: 48px; padding: 6px 14px; text-align: left; line-height: 1.25; }
+  .langkah button:hover { background: var(--krem); }
+  .langkah [aria-current] button { background: var(--oranye); font-weight: 700; }
+  .langkah svg { flex: none; width: 20px; height: 20px; fill: none; stroke: #000; stroke-width: 1.5; }
+  .langkah path { display: none; }
+  .langkah [data-beres] circle { fill: #000; }
+  .langkah [data-beres] path { display: block; stroke: #fff; stroke-width: 2.2; }
+
+  .tab { display: none; }
+  .hp { position: relative; width: var(--lebar-hp, 360px); height: 100%; border: 11px solid #000; border-radius: 44px; overflow: hidden; background: #000; }
+  .meja { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .meja nav { display: flex; }
+  .meja nav button { min-height: 46px; padding: 0 22px; border: 1.5px solid #000; border-bottom: 0; font: 400 21px/1 var(--judul); text-transform: uppercase; }
+  .meja nav button + button { border-left: 0; }
+  .meja nav button:hover { background: #fff; }
+  .meja nav button[aria-pressed="true"] { background: var(--oranye); }
+  .layar { position: relative; overflow: hidden; border: 1.5px solid #000; background: var(--latar); }
+  iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--latar); }
+  [data-tutup] { visibility: hidden; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (max-width: 1000px) {
+    header { padding: 8px 16px; gap: 2px 14px; }
+    h1 { font-size: 22px; }
+    .label { order: 3; width: 100%; font-size: 13px; }
+    main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 0; padding: 0; }
+    .langkah { display: block; border-width: 0 0 1.5px; }
+    .langkah li { display: none; border: 0 !important; }
+    .langkah [aria-current] { display: block; }
+    .tab { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border-bottom: 1.5px solid #000; }
+    .tab button { min-height: 48px; font: 400 20px/1 var(--judul); text-transform: uppercase; }
+    .tab button + button { border-left: 1.5px solid #000; }
+    .tab button[aria-pressed="true"] { background: var(--oranye); }
+    .hp, .meja { grid-area: 3 / 1; width: auto; height: auto; border: 0; border-radius: 0; }
+    .meja { grid-template-rows: minmax(0, 1fr); }
+    .meja nav { display: none; }
+    .layar { border: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prototipe Kopi Tuku</h1>
+  <p class="label">Konsep tidak resmi, bukan milik Toko Kopi Tuku. Semua pesanan dan angka simulasi.</p>
+  <button class="ulang" type="button">Ulang dari awal</button>
+</header>
+<main>
+  <ol class="langkah" aria-label="Alur untuk dicoba"></ol>
+  <div class="tab" role="group" aria-label="Pilih layar"></div>
+  <section class="hp" aria-label="HP pelanggan"></section>
+  <section class="meja" aria-label="Laptop toko">
+    <nav aria-label="Layar laptop"></nav>
+    <div class="layar"></div>
+  </section>
+</main>
+<p class="sr" role="status"></p>
+<script>
+const JS = /*JS*/null, CSS = /*CSS*/null
+const $ = (s) => document.querySelector(s)
+
+// Huruf diambil dari gaya aplikasi supaya tidak disimpan dua kali.
+document.head.append(Object.assign(document.createElement("style"), { textContent: (CSS.match(/@font-face\s*{[^}]*}/g) || []).join("\n") }))
+
+const LAYAR = {
+  pelanggan: { hash: "#/", nama: "Pelanggan", judul: "HP pelanggan", wadah: ".hp", lebar: 390 },
+  kasir: { hash: "#/kasir", nama: "Kasir", judul: "Layar kasir", wadah: ".layar", lebar: 1100 },
+  laporan: { hash: "#/laporan", nama: "Pemilik", judul: "Laporan pemilik", wadah: ".layar", lebar: 1100 },
+}
+const LANGKAH = [
+  ["Pilih menu, kirim ke kasir", "pelanggan"],
+  ["Mulai buat pesanan #", "kasir"],
+  ["Antar pesanan #", "kasir"],
+  ["Terima bayar pesanan #", "kasir"],
+  ["Lihat uangnya masuk laporan", "laporan"],
+]
+const kata = (i) => LANGKAH[i][0].replace(/#$/, "#" + nomor)
+const kecil = matchMedia("(max-width: 1000px)")
+const bingkai = {}
+let buka = "pelanggan", laptop = "kasir", sampai = 0, nomor = 17
+
+// Tiap layar punya penyimpanan sendiri di memori. Setiap perubahan dititipkan ke halaman ini lalu dibagikan.
+const titip = `(() => {
+  const isi = new Map()
+  const gudang = {
+    getItem: (k) => (isi.has(k) ? isi.get(k) : null),
+    setItem: (k, v) => { isi.set(k, String(v)); parent.postMessage({ kopi: "simpan", k, v: String(v) }, "*") },
+    removeItem: (k) => { isi.delete(k) }, clear: () => isi.clear(), key: () => null, get length() { return isi.size },
+  }
+  Object.defineProperty(window, "localStorage", { value: gudang, configurable: true })
+  addEventListener("message", (e) => {
+    if (e.source !== parent || !e.data || e.data.kopi !== "bagi") return
+    isi.set(e.data.k, e.data.v)
+    dispatchEvent(new StorageEvent("storage", { key: e.data.k, newValue: e.data.v }))
+  })
+})();`
+
+function halaman(l) {
+  const aman = (s) => s.replace(/<\/(script|style)/gi, "<\\/$1").replace(/<(?=!--)/g, "\\x3c") // "\\x3c" dibaca sama oleh JavaScript
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${aman(CSS)}
+.peran { display: none; }</style></head><body><div id="root"></div><script>${titip}location.hash = "${l.hash}"<\/script><script type="module">${aman(JS)}<\/script></body></html>`
+}
+
+function ukur() {
+  for (const id in LAYAR) {
+    const f = bingkai[id], w = f.parentElement, lebar = w.clientWidth, tinggi = w.clientHeight
+    const skala = kecil.matches ? 1 : id === "pelanggan" ? lebar / LAYAR[id].lebar : Math.min(1, lebar / LAYAR[id].lebar)
+    f.style.width = lebar / skala + "px"; f.style.height = tinggi / skala + "px"; f.style.transform = skala === 1 ? "" : `scale(${skala})`
+  }
+}
+function lebarHp() {
+  const t = $(".hp").clientHeight
+  $(".hp").style.setProperty("--lebar-hp", Math.round(Math.min(390, Math.max(300, t * 0.5))) + 22 + "px")
+}
+function tampilkan() {
+  for (const id in LAYAR) {
+    const tutup = kecil.matches ? id !== buka : id !== "pelanggan" && id !== laptop
+    bingkai[id].toggleAttribute("data-tutup", tutup); bingkai[id].inert = tutup
+  }
+  $(".hp").toggleAttribute("data-tutup", kecil.matches && buka !== "pelanggan")
+  $(".meja").toggleAttribute("data-tutup", kecil.matches && buka === "pelanggan")
+  document.querySelectorAll("[data-ke]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ke === (b.closest(".tab") ? buka : laptop)))
+  document.querySelectorAll(".langkah li").forEach((li, i) => {
+    li.querySelector("span").textContent = kata(i)
+    li.toggleAttribute("data-beres", i < sampai)
+    if (i === Math.min(sampai, LANGKAH.length - 1)) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current")
+  })
+}
+function pindah(id) {
+  buka = id
+  if (id !== "pelanggan") laptop = id
+  if (id === "laporan" && sampai === 4) maju(5)
+  tampilkan()
+}
+function maju(n) {
+  if (n === sampai) return
+  sampai = n
+  $("[role=status]").textContent = n >= LANGKAH.length ? "Semua langkah selesai." : "Langkah berikutnya: " + kata(n)
+  tampilkan()
+}
+
+addEventListener("message", (e) => {
+  const asal = Object.values(bingkai).find((f) => f.contentWindow === e.source)
+  if (!asal || !e.data || e.data.kopi !== "simpan") return
+  for (const f of Object.values(bingkai)) if (f !== asal) f.contentWindow.postMessage({ kopi: "bagi", k: e.data.k, v: e.data.v }, "*")
+  // Langkah mengikuti pesanan terakhir yang dikirim dari HP, bukan pesanan contoh (nomor 13 sampai 16).
+  try {
+    const p = JSON.parse(e.data.v).filter((x) => x.no > 16).at(-1)
+    nomor = p?.no ?? 17
+    maju(p ? { baru: 1, dibuat: 2, diantar: 3, lunas: laptop === "laporan" && !kecil.matches ? 5 : 4 }[p.tahap] : 0)
+  } catch { /* bukan daftar pesanan */ }
+})
+
+function mulai() {
+  sampai = 0; nomor = 17; laptop = "kasir"; buka = "pelanggan"
+  for (const id in LAYAR) {
+    bingkai[id]?.remove()
+    const f = document.createElement("iframe")
+    f.title = LAYAR[id].judul; f.srcdoc = halaman(LAYAR[id]); bingkai[id] = f
+    $(LAYAR[id].wadah).append(f)
+  }
+  lebarHp(); ukur(); tampilkan()
+}
+
+const tombol = (id) => { const b = document.createElement("button"); b.type = "button"; b.dataset.ke = id; b.textContent = LAYAR[id].nama; b.onclick = () => pindah(id); return b }
+$(".tab").append(...Object.keys(LAYAR).map(tombol))
+$(".meja nav").append(tombol("kasir"), tombol("laporan"))
+LANGKAH.forEach(([, ke]) => {
+  const li = document.createElement("li"), b = document.createElement("button")
+  b.type = "button"; b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.4l2.7 2.7L14 7.6"/></svg>'
+  b.append(document.createElement("span")); b.onclick = () => pindah(ke); li.append(b); $(".langkah").append(li)
+})
+$(".ulang").onclick = mulai
+const atur = () => { lebarHp(); ukur(); tampilkan() }
+addEventListener("resize", atur); kecil.addEventListener("change", atur)
+mulai()
+document.fonts.ready.then(atur)
+</script>
+</body>
+</html>
