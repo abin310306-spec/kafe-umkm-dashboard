@@ -26,11 +26,28 @@ A small web system for an independent café. Customers order from their phone th
 
 Real payments, logins, ingredient stock and multiple branches.
 
+## Progress
+
+- [x] Customer menu: categories, cart, notes per item, receipt, failed-connection state
+- [ ] Cashier queue
+- [ ] Owner dashboard and the R analysis behind it
+
+The first static concept is kept in `design/` for comparison.
+
 ## How it is built
 
-- `R/`: base R scripts that generate the synthetic transactions, clean them and run the analysis. Output is JSON.
-- `docs/`: plain HTML, CSS and JavaScript with no build step, served by GitHub Pages. Demo orders are kept in the browser's `localStorage`, so the menu and queue work without a server.
+- `src/`: React, TypeScript and Vite. Demo orders are kept in the browser's `localStorage`, so the menu works without a server.
+- `src/figures/`: the 3D line drawings (the coffee cart and the iced coffee), drawn for this project on the Hairline engine.
+- `R/` (planned): base R scripts that generate the synthetic transactions, clean them and run the analysis. Output is JSON.
+
+Paper components, drawing engine and motion pieces come from open source projects, listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+```bash
+npm install
+npm run dev     # http://localhost:5175
+npm run build
+```
 
 ## About the data
 
-The transactions are synthetic: 90 days, about 20 menu items, with morning and late-afternoon peaks and busier weekends. They show how the analysis works. They say nothing about any real café.
+The menu, prices and orders shown today are samples. The dashboard will use synthetic transactions: 90 days, about 20 menu items, with morning and late-afternoon peaks and busier weekends. They show how the analysis works. They say nothing about any real café.
