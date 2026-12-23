@@ -1,0 +1,9 @@
+{
+  "name": "Kopi Tuku konsep: bangun layar",
+  "id": "kopi-tuku-konsep-layar",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
