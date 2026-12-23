@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafe Contoh · konsep sistem pesanan kafe UMKM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Cat gerobak: kuning untuk latar, hitam untuk tulisan dan papan, merah cuma untuk harga dan temuan penting */
+  :root{--kuning:#FFC814;--hitam:#141414;--merah:#C0172B;--putih:#FFFFFF;--abu:#4A4A4A;--abu-terang:#D9D9D9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{background:var(--kuning);color:var(--hitam);font:400 17px/1.5 Barlow,system-ui,sans-serif}
+  button,input,summary,a[href],label[for]{cursor:pointer}
+  button{font:inherit;color:inherit;background:none;border:0}
+  button:disabled{cursor:not-allowed;opacity:.45}
+  :focus-visible{outline:3px solid var(--merah);outline-offset:2px}
+  .kasir :focus-visible{outline-color:var(--kuning)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .papan{font-family:'Alfa Slab One',serif;font-weight:400}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* kepala halaman */
+  header{padding:40px 0 8px}
+  h1{font-size:clamp(48px,9vw,88px);line-height:1}
+  .lead{font-size:20px;line-height:1.45;max-width:46ch;margin-top:14px}
+  .alat{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
+  nav ul{display:flex;gap:8px;list-style:none;flex-wrap:wrap}
+  nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--hitam);color:var(--hitam);font-weight:700;text-decoration:none}
+  nav a:hover{background:var(--hitam);color:var(--kuning)}
+  .sakelar{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600}
+  .sakelar input{width:22px;height:22px;accent-color:var(--hitam)}
+
+  h2{font:400 28px/1.15 'Alfa Slab One',serif;margin-bottom:14px}
+  .atas{display:grid;grid-template-columns:392px 1fr;gap:32px;margin-top:32px;align-items:start}
+
+  /* HP pelanggan */
+  .hp{border:9px solid var(--hitam);border-radius:30px;overflow:hidden;background:var(--putih)}
+  .hp-top{background:var(--kuning);padding:18px 16px 12px;border-bottom:6px double var(--hitam)}
+  .hp-top b{display:block;font:400 30px/1 'Alfa Slab One',serif}
+  .hp-top span{font-weight:600;font-size:15px}
+  .kats{display:flex;gap:6px;padding:12px 12px 0;flex-wrap:wrap}
+  .kats button{min-height:44px;padding:0 14px;border:2px solid var(--hitam);font:700 17px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+  .kats button:hover{background:#FFF3C4}
+  .kats button[aria-pressed="true"]{background:var(--hitam);color:var(--kuning)}
+  #menu{list-style:none;margin-top:10px;border-top:2px solid var(--hitam)}
+  .item{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:12px 16px;border-bottom:2px solid var(--hitam)}
+  .nm{font:700 20px/1.15 'Barlow Condensed',sans-serif;text-transform:uppercase}
+  .ds{font-size:14px;color:var(--abu);margin-top:2px}
+  .harga{align-self:start;background:var(--merah);color:var(--putih);font-weight:700;font-size:17px;padding:4px 10px;white-space:nowrap}
+  .jumlah{grid-column:1/-1;display:flex;align-items:center;margin-top:10px}
+  .jumlah button{width:44px;height:44px;border:2px solid var(--hitam);font-weight:800;font-size:22px;line-height:1}
+  .jumlah button:not(:disabled):hover{background:var(--kuning)}
+  .jumlah button:not(:disabled):active{background:var(--hitam);color:var(--kuning)}
+  .jumlah output{width:48px;text-align:center;font-weight:800;font-size:19px}
+  .keranjang{padding:14px 16px 16px;border-top:6px double var(--hitam);background:var(--kuning)}
+  .keranjang h3{font:700 17px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+  #lines{list-style:none;margin:6px 0 8px;font-size:15px}
+  #lines li{display:flex;justify-content:space-between;gap:10px}
+  .kosong{font-size:15px;color:var(--hitam)}
+  .total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;border-top:2px solid var(--hitam);padding-top:6px}
+  .kirim{display:block;width:100%;height:54px;margin-top:10px;background:var(--hitam);color:var(--kuning);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+  .kirim:not(:disabled):hover{background:#2E2E2E}
+  .kirim:disabled{opacity:1;background:var(--putih);color:var(--abu);border:2px dashed var(--hitam)}
+  .kirim:not(:disabled):active{transform:translateY(1px)}
+  .pesan{min-height:24px;margin-top:8px;font-size:15px;font-weight:700}
+  .galat{background:var(--putih);border:2px solid var(--merah);color:var(--hitam);padding:10px 12px;margin-top:8px;font-weight:600;font-size:15px}
+  .galat button{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 14px;border:2px solid var(--hitam);font-weight:700}
+
+  /* layar kasir: papan hitam */
+  .kasir{background:var(--hitam);color:var(--putih);padding:22px 20px 24px}
+  .kasir h2{color:var(--kuning)}
+  .lajur{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .lajur-h{display:flex;justify-content:space-between;font:700 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--kuning);border-bottom:2px solid var(--kuning);padding-bottom:4px}
+  .lajur ol{list-style:none}
+  .tiket{background:var(--putih);color:var(--hitam);padding:14px;margin-top:12px}
+  .tiket.masuk{animation:masuk 1.2s ease-out}
+  @keyframes masuk{0%{box-shadow:0 0 0 6px var(--merah)}100%{box-shadow:0 0 0 0 var(--merah)}}
+  .meja{font:400 34px/1 'Alfa Slab One',serif}
+  .nomor{font-size:14px;font-weight:700;color:var(--abu);margin-top:4px}
+  .tiket ul{list-style:none;margin:8px 0 6px;font-size:16px;line-height:1.4}
+  .catatan-t{font-size:15px;font-style:italic}
+  .waktu{font-size:14px;color:var(--abu)}
+  .waktu.lama,.waktu.baru{color:var(--merah);font-weight:700}
+  .aksi{display:block;width:100%;height:44px;margin-top:10px;border:2px solid var(--hitam);font-weight:700;font-size:16px}
+  .aksi.utama{background:var(--hitam);color:var(--kuning)}
+  .aksi:hover{background:var(--kuning);color:var(--hitam)}
+  .kosong-lajur{margin-top:12px;padding:14px;border:2px dashed #8A8A8A;color:var(--abu-terang);font-size:15px}
+  .diantar{font-size:15px;color:var(--abu-terang);margin-top:16px}
+
+  /* laporan pemilik: papan putih bingkai garis dobel */
+  .laporan{margin-top:36px;background:var(--putih);border:7px double var(--hitam);padding:28px 28px 24px}
+  .lap-kepala{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+  .laporan h2{font-size:32px;max-width:24ch}
+  .sub{font-size:16px;color:var(--abu);margin-top:-6px}
+  .muat{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--hitam);font-weight:700}
+  .muat:hover{background:var(--kuning)}
+  .ringkas{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:20px;padding:14px 0;border-top:2px solid var(--hitam);border-bottom:2px solid var(--hitam)}
+  .ringkas div{font-size:15px;color:var(--abu)}
+  .ringkas b{display:block;font:400 30px/1.1 'Alfa Slab One',serif;color:var(--hitam)}
+  .isi{display:grid;grid-template-columns:390px 1fr;gap:36px;margin-top:22px;align-items:start}
+  h3{font:700 19px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:10px}
+  .hm{display:grid;grid-template-columns:30px repeat(7,1fr);gap:4px;font-size:13px;font-weight:600}
+  .hm .lab{display:flex;align-items:center;justify-content:center;color:var(--abu)}
+  .hm .sel{aspect-ratio:1.35;border:1.5px solid var(--hitam)}
+  .l1{background:#FFFFFF}.l2{background:#F6C9CF}.l3{background:#E57685}.l4{background:#C0172B}.l5{background:#7A0E1B}
+  .hm .puncak{outline:3px solid var(--hitam);outline-offset:2px}
+  .skala{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;color:var(--abu)}
+  .skala i{width:22px;height:14px;border:1.5px solid var(--hitam)}
+  .temuan{font-size:16px;margin-top:10px}
+  .temuan b,.saran b{font-weight:800}
+  #mx{width:100%;height:auto;display:block}
+  #mx text{font-family:Barlow,sans-serif}
+  #mx .q{font-family:'Alfa Slab One',serif}
+  details{margin-top:12px;font-size:15px}
+  summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  table{border-collapse:collapse;width:100%;margin-top:6px;font-size:14px}
+  th,td{border-bottom:1px solid var(--abu-terang);padding:4px 6px;text-align:left}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  .tbl-scroll{overflow-x:auto}
+  .saran{margin-top:24px;padding-top:18px;border-top:2px solid var(--hitam)}
+  .saran ol{padding-left:22px;display:grid;gap:8px;max-width:70ch}
+  .status-lap{padding:40px 0;font-weight:700;font-size:18px}
+
+  footer{padding:24px 0 40px;font-size:14px}
+
+  #tip{position:fixed;pointer-events:none;background:var(--hitam);color:var(--kuning);font-size:14px;font-weight:700;padding:6px 10px;z-index:9;display:none}
+
+  @media (max-width:860px){
+    .atas{grid-template-columns:1fr}
+    .hp-wrap{max-width:440px}
+    .isi{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 14px}
+    .hp{border-width:0;border-radius:0;border-top:3px solid var(--hitam);border-bottom:3px solid var(--hitam);margin:0 -14px}
+    .lajur{grid-template-columns:1fr}
+    .kasir{margin:0 -14px;padding:20px 14px}
+    .laporan{padding:20px 14px;margin-left:-14px;margin-right:-14px;border-width:5px}
+    .laporan h2{font-size:26px}
+    h2{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="papan">Kafe Contoh</h1>
+  <p class="lead">Konsep sistem pesanan untuk kafe kecil. Pelanggan pesan dari meja, kasir lihat antrean, pemilik baca laporan mingguan. Proyek konsep pribadi: menu, harga dan angka laporan semuanya contoh.</p>
+  <div class="alat">
+    <nav aria-label="Bagian halaman"><ul>
+      <li><a href="#pelanggan">Menu</a></li>
+      <li><a href="#kasir">Kasir</a></li>
+      <li><a href="#laporan">Laporan</a></li>
+    </ul></nav>
+    <label class="sakelar" for="putus"><input type="checkbox" id="putus"> Coba seolah koneksi putus</label>
+  </div>
+</header>
+
+<main>
+<div class="atas">
+  <section id="pelanggan" aria-labelledby="h-hp" class="hp-wrap">
+    <h2 id="h-hp">Pelanggan pesan dari meja</h2>
+    <div class="hp">
+      <div class="hp-top"><b>Kafe Contoh</b><span>Meja 04, scan QR di meja</span></div>
+      <div class="kats" id="kats" role="group" aria-label="Kategori menu"></div>
+      <ul id="menu" aria-label="Daftar menu"></ul>
+      <div class="keranjang">
+        <h3>Pesananmu</h3>
+        <ul id="lines"></ul>
+        <div class="total"><span>Total</span><span id="total">Rp 0</span></div>
+        <button class="kirim" id="send" type="button" disabled>Kirim ke kasir</button>
+        <div id="sendErr" hidden class="galat" role="alert">Pesanan belum terkirim. Cek koneksi, lalu coba lagi.<br><button type="button" id="retry">Coba kirim lagi</button></div>
+        <p class="pesan" id="sent" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kasir" aria-labelledby="h-kasir">
+    <div class="kasir">
+      <h2 id="h-kasir">Kasir lihat antrean</h2>
+      <div class="lajur">
+        <div class="kol" data-s="0"><div class="lajur-h"><span>Baru masuk</span><span class="cnt">0</span></div><ol></ol></div>
+        <div class="kol" data-s="1"><div class="lajur-h"><span>Lagi dibuat</span><span class="cnt">0</span></div><ol></ol></div>
+      </div>
+      <p class="diantar" id="diantar" aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+
+<section class="laporan" id="laporan" aria-labelledby="h-lap" aria-busy="false">
+  <div class="lap-kepala">
+    <div>
+      <h2 id="h-lap">Matcha latte jarang dipesan, padahal untungnya paling besar</h2>
+      <p class="sub">Laporan mingguan pemilik. Data contoh, bukan data kafe sungguhan.</p>
+    </div>
+    <button type="button" class="muat" id="reload">Muat ulang laporan</button>
+  </div>
+  <div id="lapStatus" class="status-lap" role="status" hidden></div>
+  <div id="lapIsi">
+    <div class="ringkas" id="ringkas"></div>
+    <div class="isi">
+      <div>
+        <h3>Jam ramai seminggu</h3>
+        <div class="hm" id="hm" role="img" aria-label="Peta jam ramai. Puncak Sabtu jam 17 dengan 19 pesanan."></div>
+        <div class="skala" aria-hidden="true">Sepi <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> Ramai</div>
+        <p class="temuan"><b>Puncak: Sabtu jam 17, 19 pesanan.</b> Senin sampai Jumat ramai pagi, akhir pekan ramai sore.</p>
+        <details><summary>Lihat sebagai tabel</summary><div class="tbl-scroll"><table id="hmTab"><caption class="vh">Jumlah pesanan per jam dan hari, data contoh</caption></table></div></details>
+      </div>
+      <div>
+        <h3>Laris vs untung per porsi</h3>
+        <svg id="mx" viewBox="0 0 520 340" role="img" aria-label="Matriks menu. Matcha Latte untung paling tinggi tapi termasuk paling jarang dipesan."></svg>
+        <p class="temuan"><b>Matcha Latte:</b> untung Rp 14.500 per gelas, tapi cuma 41 gelas seminggu. Garis putus-putus adalah rata-rata semua menu.</p>
+        <details><summary>Lihat sebagai tabel</summary><div class="tbl-scroll"><table id="mxTab"><caption class="vh">Porsi terjual dan untung per porsi, data contoh</caption><thead><tr><th>Menu</th><th class="r">Terjual/minggu</th><th class="r">Untung/porsi</th><th>Kelompok</th></tr></thead><tbody></tbody></table></div></details>
+      </div>
+    </div>
+    <div class="saran">
+      <h3>Yang bisa dicoba minggu depan</h3>
+      <ol>
+        <li><b>Taruh Matcha Latte di urutan atas menu</b> atau jual paket dengan Pisang Goreng. Untungnya paling besar, yang kurang cuma orang yang lihat.</li>
+        <li><b>Tambah satu orang di bar Sabtu dan Minggu jam 15 sampai 19.</b> Di jam itu pesanan hampir dua kali lipat hari biasa.</li>
+        <li><b>Pisang Goreng laris tapi untungnya tipis.</b> Naik Rp 2.000 masih di bawah harga roti bakar.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Proyek konsep pribadi untuk portofolio. Nama kafe, menu, harga dan semua angka laporan adalah data contoh.</footer>
+</div>
+<div id="tip" aria-hidden="true"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const rb = n => n.toLocaleString("id-ID");
+const rp = n => "Rp " + rb(n);
+const offline = () => $("putus").checked;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- menu pelanggan ---------- */
+const MENU = [
+  {id:1,c:"Kopi",n:"Es Kopi Susu Gula Aren",d:"Espresso, susu, gula aren cair",p:22000},
+  {id:2,c:"Kopi",n:"Kopi Tubruk",d:"Robusta, ampas ikut",p:12000},
+  {id:3,c:"Kopi",n:"Americano",d:"Panas atau es",p:18000},
+  {id:4,c:"Teh & susu",n:"Matcha Latte",d:"Matcha, susu, sedikit manis",p:25000},
+  {id:5,c:"Teh & susu",n:"Teh Tarik",d:"Teh hitam, susu kental manis",p:15000},
+  {id:6,c:"Cemilan",n:"Pisang Goreng",d:"Lima potong, gula aren",p:14000},
+  {id:7,c:"Cemilan",n:"Roti Bakar Cokelat Keju",d:"Roti tebal, mentega",p:18000},
+  {id:8,c:"Cemilan",n:"Nasi Goreng Kampung",d:"Telur ceplok, kerupuk",p:25000}
+];
+const cart = {};
+let cat = "Kopi", orderNo = 17, delivered = 0;
+
+const kats = $("kats");
+[...new Set(MENU.map(m => m.c))].forEach(c => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", c === cat);
+  b.onclick = () => { cat = c; kats.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderMenu(); };
+  kats.append(b);
+});
+
+function renderMenu(){
+  const ul = $("menu"); ul.innerHTML = "";
+  MENU.filter(m => m.c === cat).forEach(m => {
+    const q = cart[m.id] || 0, li = document.createElement("li");
+    li.className = "item";
+    li.innerHTML = `<div><div class="nm">${m.n}</div><div class="ds">${m.d}</div></div>
+      <span class="harga">${rb(m.p)}</span>
+      <div class="jumlah"><button type="button" aria-label="Kurangi ${m.n}" ${q ? "" : "disabled"}>&minus;</button><output aria-label="Jumlah ${m.n}">${q}</output><button type="button" aria-label="Tambah ${m.n}">+</button></div>`;
+    const [minus, plus] = li.querySelectorAll("button");
+    minus.onclick = () => { cart[m.id] = Math.max(0, q - 1); renderMenu(); renderCart(); refocus(q - 1 > 0 ? "Kurangi " + m.n : "Tambah " + m.n); };
+    plus.onclick = () => { cart[m.id] = q + 1; $("sent").textContent = ""; renderMenu(); renderCart(); refocus("Tambah " + m.n); };
+    ul.append(li);
+  });
+}
+/* daftar digambar ulang, jadi fokus keyboard dikembalikan ke tombol yang sama */
+const refocus = label => document.querySelector(`#menu [aria-label="${label}"]`)?.focus();
+
+function renderCart(){
+  const items = MENU.filter(m => cart[m.id] > 0);
+  $("lines").innerHTML = items.length
+    ? items.map(m => `<li><span>${cart[m.id]}x ${m.n}</span><span>${rb(m.p * cart[m.id])}</span></li>`).join("")
+    : `<li class="kosong">Belum ada yang dipilih. Tekan + di menu.</li>`;
+  $("total").textContent = rp(items.reduce((s, m) => s + m.p * cart[m.id], 0));
+  $("send").disabled = !items.length;
+}
+
+async function kirim(){
+  const btn = $("send"), items = MENU.filter(m => cart[m.id] > 0);
+  if (!items.length) return;
+  $("sendErr").hidden = true; $("sent").textContent = "";
+  btn.disabled = true; btn.textContent = "Mengirim...";
+  await wait(700);
+  btn.textContent = "Kirim ke kasir";
+  if (offline()){ btn.disabled = false; $("sendErr").hidden = false; return; }
+  tickets.push({no:orderNo, t:"Meja 04", items:items.map(m => `${cart[m.id]}x ${m.n}`), min:0, s:0});
+  $("sent").textContent = `Pesanan #${orderNo} masuk ke kasir.`;
+  renderRail(orderNo); orderNo++;
+  Object.keys(cart).forEach(k => delete cart[k]); renderMenu(); renderCart();
+}
+$("send").onclick = kirim;
+$("retry").onclick = kirim;
+
+/* ---------- layar kasir ---------- */
+const tickets = [
+  {no:14,t:"Meja 02",items:["2x Kopi Tubruk","1x Pisang Goreng"],min:12,s:1},
+  {no:15,t:"Meja 07",items:["1x Americano"],note:"tanpa gula",min:6,s:0},
+  {no:16,t:"Bawa pulang",items:["3x Es Kopi Susu Gula Aren"],min:2,s:0}
+];
+const AKSI = ["Mulai buat","Sudah diantar"];
+function renderRail(fresh){
+  document.querySelectorAll(".kol").forEach(col => {
+    const s = +col.dataset.s, ol = col.querySelector("ol"), list = tickets.filter(t => t.s === s);
+    col.querySelector(".cnt").textContent = list.length;
+    ol.innerHTML = list.length ? "" : `<li class="kosong-lajur">${s ? "Belum ada yang dibuat." : "Belum ada pesanan baru."}</li>`;
+    list.forEach(t => {
+      const li = document.createElement("li");
+      li.className = "tiket" + (t.no === fresh ? " masuk" : "");
+      const w = t.min === 0 ? `<p class="waktu baru">Baru saja</p>` : `<p class="waktu${t.min > 10 ? " lama" : ""}">Menunggu ${t.min} menit</p>`;
+      li.innerHTML = `<div class="meja">${t.t}</div><p class="nomor">Pesanan #${t.no}</p>
+        <ul>${t.items.map(i => `<li>${i}</li>`).join("")}</ul>${t.note ? `<p class="catatan-t">Catatan: ${t.note}</p>` : ""}${w}`;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "aksi" + (s === 0 ? " utama" : ""); b.textContent = AKSI[s];
+      b.setAttribute("aria-label", `${AKSI[s]}, pesanan ${t.no} ${t.t}`);
+      b.onclick = () => {
+        if (s === 0) t.s = 1; else { tickets.splice(tickets.indexOf(t), 1); delivered++; }
+        renderRail();
+        $("diantar").textContent = delivered ? `Sudah diantar hari ini: ${delivered} pesanan.` : "";
+        document.querySelector("#kasir .aksi")?.focus();
+      };
+      li.append(b); ol.append(li);
+    });
+  });
+}
+
+/* ---------- laporan pemilik (data contoh) ---------- */
+const HARI = ["Sn","Sl","Rb","Km","Jm","Sb","Mg"], HARIN = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"], JAM = [7,9,11,13,15,17,19];
+const HM = [[14,13,15,14,12,6,5],[6,7,6,7,6,9,10],[5,5,6,5,6,11,12],[8,9,8,9,10,12,11],[7,6,7,8,9,15,16],[11,10,11,12,14,19,18],[6,6,7,7,9,12,9]];
+const lvl = v => v >= 16 ? 5 : v >= 12 ? 4 : v >= 9 ? 3 : v >= 6 ? 2 : 1;
+/* [nama, porsi terjual per minggu, untung per porsi, harga] */
+const MX = [["Es Kopi Susu",128,9500,22000],["Kopi Tubruk",96,7000,12000],["Americano",54,11000,18000],["Matcha Latte",41,14500,25000],["Teh Tarik",62,8500,15000],["Pisang Goreng",88,4500,14000],["Roti Bakar",47,7500,18000],["Nasi Goreng",38,9000,25000]];
+const avgS = MX.reduce((s, m) => s + m[1], 0) / MX.length, avgM = MX.reduce((s, m) => s + m[2], 0) / MX.length;
+const kelompok = (s, m) => s >= avgS ? (m >= avgM ? "Andalan" : "Laris tipis") : (m >= avgM ? "Untung sepi" : "Evaluasi");
+
+function gambarLaporan(){
+  const porsi = MX.reduce((s, m) => s + m[1], 0), omzet = MX.reduce((s, m) => s + m[1] * m[3], 0), untung = MX.reduce((s, m) => s + m[1] * m[2], 0);
+  $("ringkas").innerHTML = `<div><b>${rb(porsi)}</b>porsi terjual</div><div><b>${rp(omzet)}</b>omzet</div><div><b>${rp(untung)}</b>untung kotor</div>`;
+
+  let h = "<span></span>" + HARI.map(d => `<span class="lab">${d}</span>`).join("");
+  HM.forEach((r, i) => {
+    h += `<span class="lab">${String(JAM[i]).padStart(2, "0")}</span>` +
+      r.map((v, j) => `<span class="sel l${lvl(v)}${v === 19 ? " puncak" : ""}" data-tip="${HARIN[j]} jam ${JAM[i]}: ${v} pesanan"></span>`).join("");
+  });
+  $("hm").innerHTML = h;
+  $("hmTab").innerHTML = $("hmTab").querySelector("caption").outerHTML +
+    `<thead><tr><th>Jam</th>${HARI.map(d => `<th class="r">${d}</th>`).join("")}</tr></thead><tbody>` +
+    HM.map((r, i) => `<tr><th>${JAM[i]}</th>${r.map(v => `<td class="r">${v}</td>`).join("")}</tr>`).join("") + "</tbody>";
+
+  const svg = $("mx"), NS = "http://www.w3.org/2000/svg";
+  svg.innerHTML = "";
+  /* sumbu mulai dari 25 porsi dan Rp 3.000 supaya titik tidak berdesakan di satu pojok */
+  const X = v => 50 + (v - 25) / 115 * 450, Y = v => 290 - (v - 3000) / 14000 * 270;
+  const el = (tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.append(e); return e; };
+  el("rect", {x:50, y:20, width:450, height:270, fill:"#fff", stroke:"#141414", "stroke-width":2});
+  el("line", {x1:X(avgS), y1:20, x2:X(avgS), y2:290, stroke:"#141414", "stroke-width":1.5, "stroke-dasharray":"5 4"});
+  el("line", {x1:50, y1:Y(avgM), x2:500, y2:Y(avgM), stroke:"#141414", "stroke-width":1.5, "stroke-dasharray":"5 4"});
+  [["UNTUNG SEPI",60,40,"start"],["ANDALAN",490,40,"end"],["EVALUASI",60,280,"start"],["LARIS TIPIS",490,280,"end"]]
+    .forEach(([t, x, y, a]) => el("text", {x, y, "font-size":14, fill:"#4A4A4A", "text-anchor":a, class:"q"}, t));
+  el("text", {x:275, y:322, "font-size":15, "font-weight":600, "text-anchor":"middle"}, "Makin sering dipesan \u2192");
+  el("text", {x:20, y:155, "font-size":15, "font-weight":600, "text-anchor":"middle", transform:"rotate(-90 20 155)"}, "Makin untung \u2192");
+  /* posisi label diatur satu per satu supaya tidak menumpuk */
+  const LBL = {"Es Kopi Susu":[10,-16,"end"],"Kopi Tubruk":[12,5,"start"],"Americano":[-12,5,"end"],"Matcha Latte":[0,28,"middle"],
+               "Teh Tarik":[23,23,"end"],"Pisang Goreng":[12,-9,"start"],"Roti Bakar":[-12,5,"end"],"Nasi Goreng":[-41,-14,"start"]};
+  MX.forEach(([n, s, m]) => {
+    const hot = n === "Matcha Latte", x = X(s), y = Y(m), [dx, dy, a] = LBL[n];
+    el("circle", {cx:x, cy:y, r:hot ? 10 : 7, fill:hot ? "#C0172B" : "#141414", stroke:hot ? "#141414" : "#fff", "stroke-width":2.5,
+      "data-tip":`${n}: ${s} porsi, untung ${rp(m)} per porsi`});
+    el("text", {x:x + dx, y:y + dy, "font-size":hot ? 16 : 15, "font-weight":hot ? 800 : 700, fill:hot ? "#C0172B" : "#141414", "text-anchor":a, stroke:"#fff", "stroke-width":4, "paint-order":"stroke"}, n);
+  });
+  $("mxTab").querySelector("tbody").innerHTML = MX.map(([n, s, m]) => `<tr><td>${n}</td><td class="r">${s}</td><td class="r">${rp(m)}</td><td>${kelompok(s, m)}</td></tr>`).join("");
+}
+
+async function muatLaporan(){
+  const st = $("lapStatus"), isi = $("lapIsi"), lap = $("laporan");
+  lap.setAttribute("aria-busy", "true"); $("reload").disabled = true;
+  isi.hidden = true; st.hidden = false; st.textContent = "Memuat laporan minggu ini...";
+  await wait(600);
+  $("reload").disabled = false; lap.setAttribute("aria-busy", "false");
+  if (offline()){
+    st.innerHTML = `Laporan gagal dimuat. Koneksi ke server putus.<br><button type="button" class="muat" id="lapRetry" style="margin-top:10px">Coba muat lagi</button>`;
+    $("lapRetry").onclick = muatLaporan; return;
+  }
+  gambarLaporan(); st.hidden = true; isi.hidden = false;
+}
+$("reload").onclick = muatLaporan;
+
+/* ---------- keterangan saat kursor di atas sel atau titik ---------- */
+const tip = $("tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t){ tip.style.display = "none"; return; }
+  tip.textContent = t.getAttribute("data-tip"); tip.style.display = "block";
+  const w = tip.offsetWidth;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = (e.clientY + 16) + "px";
+});
+
+renderMenu(); renderCart(); renderRail(); muatLaporan();
+</script>
+</body>
+</html>

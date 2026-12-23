@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerobak Cat v2 · arah desain kafe UMKM</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--kuning:#FFC814;--hitam:#141414;--merah:#C0172B;--putih:#FFFFFF;--abu:#4A4A4A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1080px;background:var(--kuning);color:var(--hitam);font:400 17px/1.5 Barlow,sans-serif;padding:48px 48px 40px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  button:focus-visible{outline:3px solid var(--merah);outline-offset:2px}
+
+  /* huruf bayangan merah: cara tukang cat gerobak bikin tulisan "timbul" */
+  .cat-timbul{font-family:'Alfa Slab One',serif;font-weight:400;text-shadow:5px 5px 0 var(--merah)}
+  h1{font-size:88px;line-height:1}
+  .lead{font-size:22px;line-height:1.4;max-width:36ch;margin-top:16px}
+  .resep{font-size:14px;margin-top:10px}
+
+  h2{font:400 26px/1.15 'Alfa Slab One',serif;margin-bottom:14px}
+  .atas{display:grid;grid-template-columns:392px 1fr;gap:32px;margin-top:40px;align-items:start}
+
+  /* HP pelanggan */
+  .hp{border:9px solid var(--hitam);border-radius:30px;overflow:hidden;background:var(--putih)}
+  .hp-top{background:var(--kuning);padding:18px 16px 14px;border-bottom:6px double var(--hitam)}
+  .hp-top b{display:block;font:400 30px/1 'Alfa Slab One',serif;text-shadow:3px 3px 0 var(--merah)}
+  .hp-top span{font-weight:600;font-size:15px}
+  .kat{display:inline-block;margin:18px 16px 2px;padding:2px 8px;background:var(--hitam);color:var(--kuning);font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+  .item{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:12px 16px;border-bottom:2px solid var(--hitam)}
+  .nm{font:700 20px/1.15 'Barlow Condensed',sans-serif;text-transform:uppercase}
+  .ds{font-size:14px;color:var(--abu);margin-top:2px}
+  .harga{align-self:start;background:var(--merah);color:var(--putih);font-weight:700;font-size:17px;padding:4px 10px;white-space:nowrap}
+  .jumlah{grid-column:1/-1;display:flex;align-items:center;gap:0;margin-top:10px}
+  .jumlah button{width:44px;height:44px;border:2px solid var(--hitam);font-weight:800;font-size:22px;line-height:1}
+  .jumlah output{width:48px;text-align:center;font-weight:800;font-size:19px}
+  .keranjang{padding:16px;border-top:6px double var(--hitam);background:var(--kuning)}
+  .keranjang .baris{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+  .kirim{display:block;width:100%;height:54px;margin-top:10px;background:var(--hitam);color:var(--kuning);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+
+  /* layar kasir: papan hitam, beda dari HP dan laporan */
+  .kasir{background:var(--hitam);color:var(--putih);padding:22px 20px 24px}
+  .kasir h2{color:var(--kuning)}
+  .lajur{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .lajur-h{display:flex;justify-content:space-between;font:700 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--kuning);border-bottom:2px solid var(--kuning);padding-bottom:4px}
+  .tiket{background:var(--putih);color:var(--hitam);padding:14px;margin-top:12px}
+  .meja{font:400 40px/1 'Alfa Slab One',serif}
+  .tiket ul{list-style:none;margin:8px 0 6px;font-size:16px;line-height:1.4}
+  .waktu{font-size:14px;color:var(--abu)}
+  .waktu.baru{color:var(--merah);font-weight:700}
+  .aksi{display:block;width:100%;height:44px;margin-top:10px;border:2px solid var(--hitam);font-weight:700;font-size:16px}
+  .aksi.utama{background:var(--hitam);color:var(--kuning)}
+  .kasir-cat{font-size:14px;color:#D9D9D9;margin-top:16px}
+
+  /* laporan pemilik: papan putih bingkai garis dobel */
+  .laporan{margin-top:36px;background:var(--putih);border:7px double var(--hitam);padding:28px 28px 24px}
+  .laporan h2{font-size:32px;max-width:26ch}
+  .sub{font-size:16px;color:var(--abu);margin-top:-6px}
+  .isi{display:grid;grid-template-columns:380px 1fr;gap:36px;margin-top:22px;align-items:start}
+  h3{font:700 19px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:10px}
+  .hm{display:grid;grid-template-columns:30px repeat(7,1fr);gap:4px;font-size:13px;font-weight:600}
+  .hm .lab{display:flex;align-items:center;justify-content:center;color:var(--abu)}
+  .hm .sel{aspect-ratio:1.25;border:1.5px solid var(--hitam)}
+  .l1{background:#FFFFFF}.l2{background:#F6C9CF}.l3{background:#E57685}.l4{background:#C0172B}.l5{background:#7A0E1B}
+  .hm .puncak{outline:3px solid var(--hitam);outline-offset:2px}
+  .skala{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;color:var(--abu)}
+  .skala i{width:22px;height:14px;border:1.5px solid var(--hitam)}
+  .catatan{font-size:16px;margin-top:10px}
+  .catatan b{font-weight:800}
+  svg text{font-family:Barlow,sans-serif}
+  .kaki{margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="cat-timbul">Gerobak Cat</h1>
+  <p class="lead">Huruf tebal, harga di pelat merah, bingkai garis dobel. Dipinjam dari papan cat tangan gerobak kopi pinggir jalan.</p>
+  <p class="resep">Cat: kuning #FFC814, hitam #141414, merah #C0172B. Huruf: Alfa Slab One untuk papan dan judul, Barlow untuk isi dan angka.</p>
+</header>
+
+<main>
+<div class="atas">
+  <section aria-labelledby="h-hp">
+    <h2 id="h-hp">Pelanggan pesan dari meja</h2>
+    <div class="hp">
+      <div class="hp-top"><b>Kafe Contoh</b><span>Meja 04, scan QR di meja</span></div>
+      <span class="kat">KOPI</span>
+      <div class="item">
+        <div><div class="nm">Es Kopi Susu Gula Aren</div><div class="ds">Espresso, susu, gula aren cair</div></div>
+        <span class="harga">22.000</span>
+        <div class="jumlah"><button aria-label="Kurangi Es Kopi Susu Gula Aren">&minus;</button><output>1</output><button aria-label="Tambah Es Kopi Susu Gula Aren">+</button></div>
+      </div>
+      <div class="item">
+        <div><div class="nm">Kopi Tubruk</div><div class="ds">Robusta Temanggung, ampas ikut</div></div>
+        <span class="harga">12.000</span>
+      </div>
+      <span class="kat">TEH &amp; SUSU</span>
+      <div class="item">
+        <div><div class="nm">Matcha Latte</div><div class="ds">Panas atau es</div></div>
+        <span class="harga">25.000</span>
+        <div class="jumlah"><button aria-label="Kurangi Matcha Latte">&minus;</button><output>1</output><button aria-label="Tambah Matcha Latte">+</button></div>
+      </div>
+      <span class="kat">CEMILAN</span>
+      <div class="item">
+        <div><div class="nm">Pisang Goreng</div><div class="ds">Lima potong, gula aren</div></div>
+        <span class="harga">14.000</span>
+      </div>
+      <div class="keranjang">
+        <div class="baris"><span>2 item</span><span>Rp 47.000</span></div>
+        <button class="kirim">Kirim ke kasir</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-kasir">
+    <div class="kasir">
+      <h2 id="h-kasir">Kasir lihat antrean</h2>
+      <div class="lajur">
+        <div>
+          <div class="lajur-h"><span>Baru masuk</span><span>2</span></div>
+          <div class="tiket">
+            <div class="meja">Meja 04</div>
+            <ul><li>1x Es Kopi Susu Gula Aren</li><li>1x Matcha Latte</li></ul>
+            <p class="waktu baru">Baru saja</p>
+            <button class="aksi utama">Mulai buat</button>
+          </div>
+          <div class="tiket">
+            <div class="meja">Meja 07</div>
+            <ul><li>1x Americano, tanpa gula</li></ul>
+            <p class="waktu">Menunggu 6 menit</p>
+            <button class="aksi utama">Mulai buat</button>
+          </div>
+        </div>
+        <div>
+          <div class="lajur-h"><span>Lagi dibuat</span><span>1</span></div>
+          <div class="tiket">
+            <div class="meja">Meja 02</div>
+            <ul><li>2x Kopi Tubruk</li><li>1x Pisang Goreng</li></ul>
+            <p class="waktu">Menunggu 12 menit</p>
+            <button class="aksi">Sudah diantar</button>
+          </div>
+        </div>
+      </div>
+      <p class="kasir-cat">Pesanan Meja 04 dari HP di sebelah langsung muncul di lajur kiri.</p>
+    </div>
+  </section>
+</div>
+
+<section class="laporan" aria-labelledby="h-lap">
+  <h2 id="h-lap">Matcha latte jarang dipesan, padahal untungnya paling besar</h2>
+  <p class="sub">Laporan mingguan pemilik. Data contoh, bukan data kafe sungguhan.</p>
+  <div class="isi">
+    <div>
+      <h3>Jam ramai seminggu</h3>
+      <div class="hm" id="hm" role="img" aria-label="Peta jam ramai, puncak Sabtu jam 17 dengan 19 pesanan"></div>
+      <div class="skala" aria-hidden="true">Sepi <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> Ramai</div>
+      <p class="catatan"><b>Puncak: Sabtu jam 17, 19 pesanan.</b> Senin sampai Jumat ramai pagi, akhir pekan ramai sore.</p>
+    </div>
+    <div>
+      <h3>Laris vs untung per porsi</h3>
+      <svg viewBox="0 0 470 330" width="100%" role="img" aria-label="Matriks menu: Matcha Latte untung tinggi tapi jarang dipesan">
+        <rect x="44" y="12" width="410" height="270" fill="#fff" stroke="#141414" stroke-width="2"/>
+        <line x1="249" y1="12" x2="249" y2="282" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="44" y1="147" x2="454" y2="147" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g style="font-family:'Alfa Slab One',serif" font-size="14" fill="#4A4A4A">
+          <text x="54" y="34">UNTUNG SEPI</text>
+          <text x="444" y="34" text-anchor="end">ANDALAN</text>
+          <text x="54" y="272">EVALUASI</text>
+          <text x="444" y="272" text-anchor="end">LARIS TIPIS</text>
+        </g>
+        <!-- titik menu, data contoh -->
+        <circle cx="380" cy="72" r="8" fill="#141414" stroke="#fff" stroke-width="2"/>
+        <text x="380" y="98" text-anchor="middle" font-size="15" font-weight="700">Es Kopi Susu</text>
+        <circle cx="400" cy="200" r="8" fill="#141414" stroke="#fff" stroke-width="2"/>
+        <text x="400" y="186" text-anchor="middle" font-size="15" font-weight="700">Kopi Tubruk</text>
+        <circle cx="298" cy="236" r="8" fill="#141414" stroke="#fff" stroke-width="2"/>
+        <text x="312" y="241" font-size="15" font-weight="700">Teh Tarik</text>
+        <circle cx="118" cy="214" r="8" fill="#141414" stroke="#fff" stroke-width="2"/>
+        <text x="134" y="219" font-size="15" font-weight="700">Pisang Goreng</text>
+        <circle cx="78" cy="66" r="12" fill="#C0172B" stroke="#141414" stroke-width="2.5"/>
+        <text x="98" y="64" font-size="16" font-weight="800" fill="#C0172B">Matcha Latte</text>
+        <text x="98" y="84" font-size="14" fill="#141414">Rp 15.000 per gelas,</text>
+        <text x="98" y="101" font-size="14" fill="#141414">9 gelas seminggu</text>
+        <text x="249" y="308" text-anchor="middle" font-size="15" font-weight="600">Makin sering dipesan &#8594;</text>
+        <text x="18" y="147" text-anchor="middle" font-size="15" font-weight="600" transform="rotate(-90 18 147)">Makin untung &#8594;</text>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">Sketsa arah desain. Nama kafe, menu, harga dan angka laporan adalah contoh tampilan, bukan data.</footer>
+
+<script>
+  const jam=["07","11","15","17","19"], hari=["Sn","Sl","Rb","Km","Jm","Sb","Mg"];
+  const data=[[14,13,15,14,12,6,5],[5,5,6,5,6,11,12],[7,6,7,8,9,15,16],[11,10,11,12,14,19,18],[6,6,7,7,9,12,9]];
+  const lvl=v=>v>=16?5:v>=12?4:v>=9?3:v>=6?2:1;
+  const hm=document.getElementById("hm");
+  let html="<span></span>"+hari.map(h=>`<span class="lab">${h}</span>`).join("");
+  data.forEach((r,i)=>{html+=`<span class="lab">${jam[i]}</span>`+r.map((v,j)=>`<span class="sel l${lvl(v)}${i===3&&j===5?" puncak":""}" title="${hari[j]} jam ${jam[i]}: ${v} pesanan"></span>`).join("")});
+  hm.innerHTML=html;
+</script>
+</body>
+</html>
