@@ -4,15 +4,17 @@ import { MenuPelanggan } from "./MenuPelanggan"
 import { useKeranjang } from "./useKeranjang"
 
 const Kasir = lazy(() => import("./Kasir"))
+const Laporan = lazy(() => import("./Laporan"))
 
 const MEJA = "Meja 04"
 const LAYAR = [
   { hash: "#/", siapa: "Pelanggan", judul: "Menu meja 04" },
   { hash: "#/kasir", siapa: "Kasir", judul: "Antrean kasir" },
+  { hash: "#/laporan", siapa: "Pemilik", judul: "Laporan pemilik" },
 ]
 const layarKini = () => Math.max(0, LAYAR.findIndex((l) => l.hash === location.hash))
 
-/** Dua layar dari satu sistem. Alamatnya pakai hash supaya jalan di GitHub Pages. */
+/** Tiga layar dari satu sistem. Alamatnya pakai hash supaya jalan di GitHub Pages. */
 export function App() {
   const [layar, setLayar] = useState(layarKini)
   const pertama = useRef(true)
@@ -41,7 +43,7 @@ export function App() {
         </ul>
       </nav>
       <Suspense fallback={<p className="halaman memuat" role="status">Membuka layar...</p>}>
-        {layar === 0 ? <MenuPelanggan k={k} meja={MEJA} /> : <Kasir />}
+        {layar === 0 ? <MenuPelanggan k={k} meja={MEJA} /> : layar === 1 ? <Kasir /> : <Laporan />}
       </Suspense>
       <footer className="halaman kaki">Proyek konsep pribadi. Nama kafe, menu, harga, pesanan dan angka laporan adalah data contoh.</footer>
     </>
