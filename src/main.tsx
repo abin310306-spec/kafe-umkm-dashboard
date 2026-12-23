@@ -9,12 +9,12 @@ import "@fontsource/barlow-condensed/latin-700.css"
 import "./looseleaf.css"
 import "./gerobak.css"
 import { InkProvider } from "@/lib/ink/react"
-import { MenuPelanggan } from "./MenuPelanggan"
+import { App } from "./App"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <InkProvider defs={false}>
-      <MenuPelanggan />
+      <App />
     </InkProvider>
   </StrictMode>,
 )

@@ -3,7 +3,7 @@ import { useRef, useState } from "react"
 import { FlipCard, FlipCardBack, FlipCardFront } from "@/components/ui/flip-card"
 import { Paper } from "@/components/ui/paper"
 import { ShiftCard } from "@/components/ui/shift-card"
-import gelas from "@/figures/gelas"
+import { FIGUR, type IdMenu } from "@/figures"
 import { angka, type Menu } from "./data"
 import { Gambar } from "./Gambar"
 import type { Keranjang } from "./useKeranjang"
@@ -58,7 +58,8 @@ export function KartuMenu({ menu, k }: { menu: Menu; k: Keranjang }) {
           <h3>{menu.nama}</h3>
           <Harga n={menu.harga} />
         </div>
-        <p className="ket">{menu.ket}</p>
+        <p className="sr-only">{menu.ket}</p>
+        <Gambar figur={FIGUR[menu.id as IdMenu]} diam={menu.ket} className="gambar gambar-menu" />
         <div className="muka-bawah">
           <button ref={depan} type="button" className="balik" onClick={() => putar(true)} aria-label={`Isi dan catatan ${menu.nama}`}>Isi dan catatan</button>
           <Jumlah menu={menu} k={k} />
@@ -86,7 +87,7 @@ export function KartuAndalan({ menu, k }: { menu: Menu; k: Keranjang }) {
             <Harga n={menu.harga} />
           </div>
         }
-        tengah={<Gambar figur={gelas} diam="Coba sentuh gelasnya" className="gambar gambar-gelas" />}
+        tengah={<Gambar figur={FIGUR["es-kopi-susu"]} diam="Coba sentuh gelasnya" className="gambar gambar-gelas" />}
         judulLaci="Isi dan catatan"
         laci={
           <>
