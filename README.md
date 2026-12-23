@@ -39,6 +39,14 @@ Real payments, logins, ingredient stock and multiple branches.
 
 The first static concept is kept in `design/` for comparison.
 
+## Figma and mockups
+
+- `design/figma/plugin/` builds 15 linked screens, 14 figure components, colour styles and text styles as native Figma layers. In Figma Desktop: **Plugins > Development > Import plugin from manifest**, pick `design/figma/plugin/manifest.json`, then run it in an empty file. Layers are placed by position, without auto layout.
+- `design/figma/svg/` holds the same screens as SVG, one file each.
+- `design/mockup/` holds the mockup images.
+
+With `npm run dev` running, rebuild both with `node design/figma/buat.mjs` and then `node design/mockup/buat.mjs`. They use the Chrome already installed on the computer.
+
 ## How it is built
 
 - `src/`: React, TypeScript and Vite. Demo orders are kept in the browser's `localStorage`, so the menu works without a server.
