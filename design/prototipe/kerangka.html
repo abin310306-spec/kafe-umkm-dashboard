@@ -41,6 +41,8 @@
   .meja nav button:hover { background: #fff; }
   .meja nav button[aria-pressed="true"] { background: var(--oranye); }
   .layar { position: relative; overflow: hidden; border: 1.5px solid #000; background: var(--latar); }
+  .hp::before, .layar::before { content: "Membuka layar..."; position: absolute; inset: 40% 0 auto; text-align: center; font-weight: 600; }
+  .hp { background: var(--latar); }
   iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--latar); }
   [data-tutup] { visibility: hidden; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -104,7 +106,7 @@ const LANGKAH = [
 const kata = (i) => LANGKAH[i][0].replace(/#$/, "#" + nomor)
 const kecil = matchMedia("(max-width: 1000px)")
 const bingkai = {}
-let buka = "pelanggan", laptop = "kasir", sampai = 0, nomor = 17
+let buka = "pelanggan", laptop = "kasir", sampai = 0, nomor = 17, simpanan = null, giliran = 0
 
 // Tiap layar punya penyimpanan sendiri di memori. Setiap perubahan dititipkan ke halaman ini lalu dibagikan.
 const titip = `(() => {
@@ -112,6 +114,7 @@ const titip = `(() => {
   const gudang = {
     getItem: (k) => (isi.has(k) ? isi.get(k) : null),
     setItem: (k, v) => { isi.set(k, String(v)); parent.postMessage({ kopi: "simpan", k, v: String(v) }, "*") },
+    isiAwal: (k, v) => isi.set(k, v),
     removeItem: (k) => { isi.delete(k) }, clear: () => isi.clear(), key: () => null, get length() { return isi.size },
   }
   Object.defineProperty(window, "localStorage", { value: gudang, configurable: true })
@@ -125,11 +128,11 @@ const titip = `(() => {
 function halaman(l) {
   const aman = (s) => s.replace(/<\/(script|style)/gi, "<\\/$1").replace(/<(?=!--)/g, "\\x3c") // "\\x3c" dibaca sama oleh JavaScript
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${aman(CSS)}
-.peran { display: none; }</style></head><body><div id="root"></div><script>${titip}location.hash = "${l.hash}"<\/script><script type="module">${aman(JS)}<\/script></body></html>`
+.peran { display: none; }</style></head><body><div id="root"></div><script>${titip}${simpanan ? `localStorage.isiAwal(${JSON.stringify(simpanan.k)}, ${JSON.stringify(simpanan.v).replace(/</g, "\\u003c")});` : ""}location.hash = "${l.hash}"<\/script><script type="module">${aman(JS)}<\/script></body></html>`
 }
 
 function ukur() {
-  for (const id in LAYAR) {
+  for (const id in bingkai) {
     const f = bingkai[id], w = f.parentElement, lebar = w.clientWidth, tinggi = w.clientHeight
     const skala = kecil.matches ? 1 : id === "pelanggan" ? lebar / LAYAR[id].lebar : Math.min(1, lebar / LAYAR[id].lebar)
     f.style.width = lebar / skala + "px"; f.style.height = tinggi / skala + "px"; f.style.transform = skala === 1 ? "" : `scale(${skala})`
@@ -140,7 +143,7 @@ function lebarHp() {
   $(".hp").style.setProperty("--lebar-hp", Math.round(Math.min(390, Math.max(300, t * 0.5))) + 22 + "px")
 }
 function tampilkan() {
-  for (const id in LAYAR) {
+  for (const id in bingkai) {
     const tutup = kecil.matches ? id !== buka : id !== "pelanggan" && id !== laptop
     bingkai[id].toggleAttribute("data-tutup", tutup); bingkai[id].inert = tutup
   }
@@ -155,6 +158,7 @@ function tampilkan() {
 }
 function pindah(id) {
   buka = id
+  pasang(id)
   if (id !== "pelanggan") laptop = id
   if (id === "laporan" && sampai === 4) maju(5)
   tampilkan()
@@ -169,6 +173,7 @@ function maju(n) {
 addEventListener("message", (e) => {
   const asal = Object.values(bingkai).find((f) => f.contentWindow === e.source)
   if (!asal || !e.data || e.data.kopi !== "simpan") return
+  simpanan = { k: e.data.k, v: e.data.v }
   for (const f of Object.values(bingkai)) if (f !== asal) f.contentWindow.postMessage({ kopi: "bagi", k: e.data.k, v: e.data.v }, "*")
   // Langkah mengikuti pesanan terakhir yang dikirim dari HP, bukan pesanan contoh (nomor 13 sampai 16).
   try {
@@ -178,15 +183,25 @@ addEventListener("message", (e) => {
   } catch { /* bukan daftar pesanan */ }
 })
 
-function mulai() {
-  sampai = 0; nomor = 17; laptop = "kasir"; buka = "pelanggan"
-  for (const id in LAYAR) {
-    bingkai[id]?.remove()
-    const f = document.createElement("iframe")
-    f.title = LAYAR[id].judul; f.srcdoc = halaman(LAYAR[id]); bingkai[id] = f
-    $(LAYAR[id].wadah).append(f)
+// Satu layar dimuat dulu, sisanya menyusul, supaya HP yang lambat tidak menunggu tiga layar sekaligus.
+function pasang(id) {
+  if (bingkai[id]) return
+  const f = document.createElement("iframe"), ini = giliran
+  f.title = LAYAR[id].judul; f.srcdoc = halaman(LAYAR[id]); bingkai[id] = f
+  f.onload = () => {
+    if (ini !== giliran) return
+    // Pesanan bisa berubah selagi layar ini dimuat.
+    if (simpanan) f.contentWindow.postMessage({ kopi: "bagi", ...simpanan }, "*")
+    const lanjut = Object.keys(LAYAR).find((x) => !bingkai[x])
+    if (lanjut) setTimeout(() => ini === giliran && pasang(lanjut), 150)
   }
-  lebarHp(); ukur(); tampilkan()
+  $(LAYAR[id].wadah).append(f)
+  ukur(); tampilkan()
+}
+function mulai() {
+  giliran++; sampai = 0; nomor = 17; simpanan = null; laptop = "kasir"; buka = "pelanggan"
+  for (const id in bingkai) { bingkai[id].remove(); delete bingkai[id] }
+  lebarHp(); pasang("pelanggan")
 }
 
 const tombol = (id) => { const b = document.createElement("button"); b.type = "button"; b.dataset.ke = id; b.textContent = LAYAR[id].nama; b.onclick = () => pindah(id); return b }
