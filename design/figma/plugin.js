@@ -6,6 +6,7 @@ const TEBAL = { 400: "Regular", 600: "SemiBold", 700: "Bold" }
 const cat = (c) => ({ type: "SOLID", color: { r: c[0] / 255, g: c[1] / 255, b: c[2] / 255 }, opacity: c[3] })
 const gayaCat = {}, gayaTeks = {}, bingkai = {}, sambung = [], hurufAda = {}
 let hurufGanti = 0
+const RAPAT = { unit: "PERCENT", value: -3 } // pengganti versi rampingnya
 
 async function warnai(node, apa, c) {
   const g = c[3] === 1 && gayaCat[c.slice(0, 3).join()]
@@ -13,6 +14,7 @@ async function warnai(node, apa, c) {
   if (g) await (apa === "fills" ? node.setFillStyleIdAsync(g.id) : node.setStrokeStyleIdAsync(g.id))
 }
 async function huruf(font, tebal) {
+  if (font === "Papan Miring") font = "Boogaloo"
   const k = font + tebal
   if (hurufAda[k]) return hurufAda[k]
   for (const f of [{ family: font, style: TEBAL[tebal] || "Regular" }, { family: font, style: tebal === 600 ? "Semi Bold" : "Regular" }, { family: "Inter", style: tebal > 500 ? "Bold" : "Regular" }]) {
@@ -24,14 +26,15 @@ async function tulis(n) {
   const t = figma.createText()
   t.fontName = await huruf(n.font, n.tb)
   t.characters = n.s.join("\n"); t.fontSize = n.u; t.lineHeight = { unit: "PIXELS", value: n.lh }
+  if (n.mir) t.letterSpacing = RAPAT
   t.textAlignHorizontal = n.al === "tengah" ? "CENTER" : n.al === "kanan" ? "RIGHT" : "LEFT"
   t.textAutoResize = "WIDTH_AND_HEIGHT"
   if (n.garis) t.textDecoration = "UNDERLINE"
   const k = [n.font, n.tb, Math.round(n.u * 10) / 10, Math.round(n.lh * 10) / 10].join("|")
   if (!gayaTeks[k]) {
-    const s = figma.createTextStyle(), jenis = /Grace/.test(n.font) ? "Judul" : /Mono/.test(n.font) ? "Angka" : "Teks"
+    const s = figma.createTextStyle(), jenis = /Papan/.test(n.font) ? "Judul" : /Mono/.test(n.font) ? "Angka" : "Teks"
     s.name = jenis + "/" + Math.round(n.u * 10) / 10 + " " + (TEBAL[n.tb] || n.tb) + " (" + Math.round(n.lh) + ")"
-    s.fontName = t.fontName; s.fontSize = n.u; s.lineHeight = t.lineHeight; gayaTeks[k] = s
+    s.fontName = t.fontName; s.fontSize = n.u; s.lineHeight = t.lineHeight; if (n.mir) s.letterSpacing = RAPAT; gayaTeks[k] = s
   }
   if (!n.garis) await t.setTextStyleIdAsync(gayaTeks[k].id)
   await warnai(t, "fills", n.c)
@@ -47,6 +50,12 @@ function taruh(node, n, ox, oy) {
   if (!n.rot) { node.x = n.x - ox; node.y = n.y - oy; return }
   const a = (n.rot * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), cx = n.x - ox + n.w / 2, cy = n.y - oy + n.h / 2
   node.relativeTransform = [[c, -s, cx - (c * n.w) / 2 + (s * n.h) / 2], [s, c, cy - (s * n.w) / 2 - (c * n.h) / 2]]
+}
+// Boogaloo tidak punya versi miring, jadi hurufnya dicondongkan di garis dasarnya.
+const MIRING = (10 * Math.PI) / 180
+function condong(t, x, y, dasar) {
+  const s = Math.sin(MIRING), c = Math.cos(MIRING)
+  t.relativeTransform = [[1, -s, x + s * dasar], [0, c, y + (1 - c) * dasar]]
 }
 async function kotak(n) {
   if (n.sh && !n.f && !n.b) {
@@ -74,7 +83,13 @@ async function kotak(n) {
 }
 async function bangun(ns, induk, ox, oy) {
   for (const n of ns) {
-    if (n.t === "T") {
+    if (n.t === "T" && n.mir) {
+      // Satu layer per baris: kalau digabung, baris bawah ikut bergeser ke kiri.
+      for (let i = 0; i < n.s.length; i++) {
+        const t = await tulis(Object.assign({}, n, { s: [n.s[i]] })); induk.appendChild(t)
+        condong(t, (n.al === "tengah" ? (n.x + n.x2) / 2 - t.width / 2 : n.al === "kanan" ? n.x2 - t.width : n.x) - ox, n.y + i * n.lh - oy, n.dasar)
+      }
+    } else if (n.t === "T") {
       const t = await tulis(n); induk.appendChild(t)
       t.x = (n.al === "tengah" ? (n.x + n.x2) / 2 - t.width / 2 : n.al === "kanan" ? n.x2 - t.width : n.x) - ox; t.y = n.y - oy
     } else if (n.t === "F") {
@@ -92,7 +107,7 @@ async function bangun(ns, induk, ox, oy) {
   }
 }
 async function judul(s, u, x, y) {
-  const t = figma.createText(); t.fontName = await huruf("Covered By Your Grace", 400); t.characters = s; t.fontSize = u; t.x = x; t.y = y
+  const t = figma.createText(); t.fontName = await huruf("Boogaloo", 400); t.characters = s; t.fontSize = u; condong(t, x, y, u)
   return t
 }
 

@@ -53,7 +53,7 @@ window.bacaHalaman = (tuju = {}) => {
     const r = e.getBoundingClientRect(), w = e.offsetWidth ?? px(s.width), h = e.offsetHeight ?? px(s.height)
     return new DOMRect(r.x + (r.width - w) / 2, r.y + (r.height - h) / 2, w, h)
   }
-  const huruf = (s) => ({ font: s.fontFamily.split(",")[0].replace(/"/g, ""), u: px(s.fontSize), tb: +s.fontWeight, c: warna(s.color), garis: s.textDecorationLine.includes("underline") || undefined, tab: s.fontVariantNumeric.includes("tabular") || undefined })
+  const huruf = (s) => ({ font: s.fontFamily.split(",")[0].replace(/"/g, ""), u: px(s.fontSize), tb: +s.fontWeight, mir: s.fontFamily.includes("Papan Miring") || undefined, c: warna(s.color), garis: s.textDecorationLine.includes("underline") || undefined, tab: s.fontVariantNumeric.includes("tabular") || undefined })
   const naik = (s) => { kanvas.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const m = kanvas.measureText("x"); return (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 }
 
   /** Teks langsung milik satu elemen, dipecah persis seperti baris di layar. */

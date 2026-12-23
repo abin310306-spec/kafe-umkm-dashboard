@@ -27,27 +27,27 @@ await Promise.all([
     await buka("#/", ".daftar"); await jepret("menu")
     await p.getByLabel("Tambah Es Kopi Susu Tetangga", { exact: true }).tap(); await p.getByRole("button", { name: "Tukudapan", exact: true }).tap()
     const d = p.getByLabel("Tambah Donat Kampoeng", { exact: true }); await d.tap(); await d.tap(); await p.getByLabel("Tambah Onigiri Tuna Mayo", { exact: true }).tap()
-    await p.evaluate(() => scrollTo(0, document.querySelector(".kategori").getBoundingClientRect().top + scrollY - 20)); await jepret("tukudapan")
+    await p.evaluate(() => scrollTo(0, document.querySelector(".kategori").getBoundingClientRect().top + scrollY - 10)); await jepret("tukudapan")
     await p.getByRole("button", { name: /Lihat pesanan/ }).tap(); await p.waitForTimeout(800); await p.locator(".laci .kirim").tap(); await p.waitForTimeout(1200); await jepret("lacak")
   }),
 ])
 
-const hp = (n, gaya = "") => `<div class="hp" style="${gaya}"><div class="kaca"${n === "lacak" ? ' style="background:#867a65"' : ""}><img src="${S[n]}"></div></div>`
+const hp = (n, gaya = "") => `<div class="hp" style="${gaya}"><div class="kaca"${n === "menu" ? ' style="background:#000"' : n === "lacak" ? ' style="background:#867a65"' : ""}><img src="${S[n]}"></div></div>`
 const laptop = (n, gaya = "") => `<div class="laptop" style="${gaya}"><div class="tutup"><img src="${S[n]}"></div><div class="alas"><i></i></div></div>`
 const gbr = (n, gaya) => `<div class="gbr" style="${gaya}">${figur(n)}</div>`
 const label = (gaya = "") => `<p class="label" style="${gaya}">Konsep tidak resmi, bukan milik Toko Kopi Tuku</p>`
 const CSS = `
 *{box-sizing:border-box;margin:0}body{width:var(--w);height:var(--h);position:relative;overflow:hidden;background:var(--bg,#c0af90);color:#000;font-family:"Plus Jakarta Sans"}
-h1{position:absolute;font:400 120px/.98 "Covered By Your Grace";text-transform:uppercase}
+h1{position:absolute;font:400 116px/.98 "Papan Miring";text-transform:uppercase}
 .label{position:absolute;font:400 20px/1.4 "Sometype Mono"}
 .hp{position:absolute;width:390px;padding:12px;background:#000;border-radius:58px;box-shadow:0 2px 3px #3a2c1e40,0 40px 60px -18px #3a2c1e80}
-.kaca{border-radius:47px;overflow:hidden;background:#c0af90;padding-top:34px;position:relative}.kaca::before{content:"";position:absolute;top:11px;left:50%;width:92px;height:22px;margin-left:-46px;border-radius:20px;background:#000}
+.kaca{border-radius:47px;overflow:hidden;background:#c0af90;padding-top:34px;position:relative}.kaca::before{content:"";position:absolute;top:11px;left:50%;width:92px;height:22px;margin-left:-46px;border-radius:20px;background:#000;box-shadow:0 0 0 1px #2b2b2b}
 .hp img{display:block;width:100%}
 .laptop{position:absolute;width:1280px}.tutup{padding:18px 18px 22px;background:#000;border-radius:22px 22px 0 0;margin:0 90px}.tutup img{display:block;width:100%;border-radius:4px}
 .alas{height:26px;background:#f3ead2;border:2px solid #000;border-radius:4px 4px 20px 20px;box-shadow:0 40px 50px -20px #3a2c1e80}.alas i{display:block;width:180px;height:9px;margin:0 auto;background:#000;border-radius:0 0 10px 10px}
 .gbr{position:absolute}.gbr svg{display:block;width:100%}
 .meja{position:absolute;background:#ea9330;border:solid #000;border-width:3px 0 0}
-.no{position:absolute;font:400 44px/1 "Covered By Your Grace";text-transform:uppercase;text-align:center;width:360px}`
+.no{position:absolute;font:400 42px/1 "Papan Miring";text-transform:uppercase;text-align:center;width:360px}`
 const adegan = {
   "1-laptop-dan-hp": [1920, 1200, `<div class="meja" style="left:0;right:0;top:905px;bottom:0"></div>
     <h1 style="left:96px;top:70px">Satu pesanan, tiga layar</h1>${label("left:100px;top:205px")}

@@ -7,6 +7,8 @@ export const keSvg = (layar) => {
     const putar = n.rot ? ` transform="rotate(${n.rot} ${n.x + n.w / 2} ${n.y + n.h / 2})"` : "", op = n.op ? ` opacity="${n.op}"` : ""
     if (n.t === "T") {
       const x = n.al === "tengah" ? (n.x + n.x2) / 2 : n.al === "kanan" ? n.x2 : n.x, a = { tengah: "middle", kanan: "end", kiri: "start" }[n.al]
+      // Judul dicondongkan dari Boogaloo biasa supaya hurufnya tetap ketemu di Figma.
+      if (n.mir) return n.s.map((s, i) => `<text font-family="Boogaloo" font-size="${n.u}" text-anchor="${a}" ${rgba(n.c, "fill")} transform="translate(${x} ${(n.y + n.dasar + i * n.lh).toFixed(2)}) skewX(-10) scale(.93 1)">${aman(s)}</text>`).join("")
       return `<text font-family="${n.font}" font-size="${n.u}" font-weight="${n.tb}" text-anchor="${a}" ${rgba(n.c, "fill")}${n.garis ? ' text-decoration="underline"' : ""}${n.tab ? ' style="font-variant-numeric:tabular-nums"' : ""}>${n.s.map((s, i) => `<tspan x="${x}" y="${(n.y + n.dasar + i * n.lh).toFixed(2)}">${aman(s)}</tspan>`).join("")}</text>`
     }
     if (n.t === "S") return `<g${putar}${op}><svg x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" viewBox="${n.vb}" overflow="visible">${n.isi}</svg></g>`
