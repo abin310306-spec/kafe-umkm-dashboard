@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E" />
 <title>Kopi Tuku (konsep tidak resmi) · Prototipe</title>
 <style>
   :root { --latar: #c0af90; --oranye: #ea9330; --krem: #f3ead2; --judul: "Papan Miring", "Trebuchet MS", sans-serif; --baca: "Plus Jakarta Sans", system-ui, sans-serif; --ketik: "Sometype Mono", ui-monospace, monospace; }
@@ -16,6 +17,9 @@
   .label { font: 400 14px/1.4 var(--ketik); }
   .ulang { margin-left: auto; min-height: 44px; padding: 0 16px; border: 1.5px solid #fff; font-weight: 600; }
   .ulang:hover { background: #333; }
+
+  .mati { max-width: 60ch; padding: 40px 24px; font-size: 18px; }
+  .mati h2 { margin-bottom: 8px; font: 400 32px/1.1 var(--judul); text-transform: uppercase; }
 
   main { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px 32px; padding: 14px 24px 20px; }
   .langkah { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; padding: 0; border: 1.5px solid #000; background: #fff; }
@@ -66,6 +70,8 @@
   <p class="label">Konsep tidak resmi, bukan milik Toko Kopi Tuku. Semua pesanan dan angka simulasi.</p>
   <button class="ulang" type="button">Ulang dari awal</button>
 </header>
+<noscript><style>main { display: none !important; } body { display: block; }</style>
+  <div class="mati"><h2>Prototipenya belum jalan</h2><p>Penampil file ini mematikan JavaScript, padahal prototipenya butuh itu. Unduh filenya, lalu buka dengan Chrome, Edge, atau Firefox.</p></div></noscript>
 <main>
   <ol class="langkah" aria-label="Alur untuk dicoba"></ol>
   <div class="tab" role="group" aria-label="Pilih layar"></div>

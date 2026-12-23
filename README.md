@@ -41,7 +41,7 @@ The first static concept is kept in `design/` for comparison.
 
 ## Try the prototype
 
-Download [`design/prototipe/kopi-tuku.html`](design/prototipe/kopi-tuku.html) and open it in a browser. It is one file and needs no server or internet. The customer's phone sits next to the cashier and owner screens, so an order can be followed from the table to the report. Reloading starts it over. Rebuild it with `node design/prototipe/buat.mjs`.
+Download [`design/prototipe/kopi-tuku.html`](design/prototipe/kopi-tuku.html) and open it in Chrome, Edge or Firefox. File previews that switch JavaScript off cannot run it. It is one file and needs no server or internet. The customer's phone sits next to the cashier and owner screens, so an order can be followed from the table to the report. Reloading starts it over. Rebuild it with `node design/prototipe/buat.mjs`.
 
 ## Figma and mockups
 
