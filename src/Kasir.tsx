@@ -6,7 +6,9 @@ import { FIGUR, type IdMenu } from "@/figures"
 import mesinKasir from "@/figures/mesin-kasir"
 import { rupiah } from "./data"
 import { Gambar } from "./Gambar"
-import { isiUlangContoh, jam, menitSejak, menuDari, pindahTahap, TAHAP, usePesanan, useSekarang, type Pesanan, type Tahap } from "./pesanan"
+import { isiUlangContoh, jam, menitSejak, menuDari, pindahTahap, TAHAP, useAntrean, useSekarang, type Pesanan, type Tahap } from "./pesanan"
+import { Masuk } from "./Masuk"
+import { CONTOH, keluar, useRuang } from "./server"
 import { DaftarItem } from "./Struk"
 
 const LAJUR: { tahap: Tahap; judul: string; aksi: string; kosong: string }[] = [
@@ -48,36 +50,47 @@ function Tiket({ p, aksi, sekarang, maju }: { p: Pesanan; aksi: string; sekarang
 }
 
 export default function Kasir() {
-  const semua = usePesanan()
+  const { akses } = useRuang()
+  return <main className="halaman kasir">{CONTOH || akses === "petugas" ? <Antrean /> : <Masuk judul="Antrean kasir" />}</main>
+}
+
+function Antrean() {
+  const semua = useAntrean()
+  const { putus } = useRuang()
   const sekarang = useSekarang()
   const [terakhir, setTerakhir] = useState<{ no: number; dari: Tahap; ke: Tahap; kata: string } | null>(null)
   const [galat, setGalat] = useState("")
   const tekan = useRef(0)
+  const sibuk = useRef(false)
   const kabar = useRef<HTMLParagraphElement>(null)
 
-  const coba = (f: () => boolean | void, no?: number) => {
+  const coba = async (f: () => Promise<boolean | void>, no?: number) => {
+    if (sibuk.current) return false
+    sibuk.current = true
     try {
-      if (f() !== false) { setGalat(""); return true }
+      if ((await f()) !== false) { setGalat(""); return true }
       setTerakhir(null)
       setGalat(`Pesanan #${no} sudah berubah di layar lain, jadi tidak dipindah.`)
     } catch {
-      setGalat("Browser menolak menyimpan, jadi tiketnya belum pindah. Coba lagi.")
+      setGalat(CONTOH ? "Browser menolak menyimpan, jadi tiketnya belum pindah. Coba lagi." : "Server tidak menjawab, jadi tiketnya belum pindah. Coba lagi.")
+    } finally {
+      sibuk.current = false
     }
     return false
   }
 
-  const maju = (p: Pesanan) => {
+  const maju = async (p: Pesanan) => {
     // Klik ganda jangan sampai kena tiket berikutnya yang naik ke tempat yang sama.
     if (Date.now() - tekan.current < 400) return
     tekan.current = Date.now()
     const i = TAHAP.indexOf(p.tahap), ke = TAHAP[i + 1]
     kabar.current?.focus({ preventScroll: true })
-    if (!coba(() => pindahTahap(p.no, p.tahap, ke), p.no)) return
+    if (!await coba(() => pindahTahap(p.no, p.tahap, ke), p.no)) return
     setTerakhir({ no: p.no, dari: p.tahap, ke, kata: i === 2 ? `Pesanan #${p.no} lunas.` : `Pesanan #${p.no} pindah ke ${LAJUR[i + 1].judul}.` })
     // Tiketnya pindah lajur, jadi fokus dititipkan ke kabar yang memuat tombol Urungkan.
   }
-  const urungkan = () => {
-    if (!terakhir || !coba(() => pindahTahap(terakhir.no, terakhir.ke, terakhir.dari), terakhir.no)) return
+  const urungkan = async () => {
+    if (!terakhir || !await coba(() => pindahTahap(terakhir.no, terakhir.ke, terakhir.dari), terakhir.no)) return
     setTerakhir(null)
     kabar.current?.focus({ preventScroll: true })
   }
@@ -87,11 +100,11 @@ export default function Kasir() {
   const uang = lunas.reduce((s, p) => s + p.total, 0)
 
   return (
-    <main className="halaman kasir">
+    <>
       <div className="kasir-kepala">
         <h1>Antrean kasir</h1>
         <p ref={kabar} tabIndex={-1} className="kabar" role="status">
-          {galat ? galat : terakhir ? terakhir.kata : "Pesanan dari meja masuk ke sini sendiri."}
+          {galat ? galat : putus ? "Koneksi putus. Yang tampil mungkin belum yang terbaru." : terakhir ? terakhir.kata : "Pesanan dari meja masuk ke sini sendiri."}
           {terakhir && !galat ? <button type="button" className="balik" onClick={urungkan}>Urungkan</button> : null}
         </p>
       </div>
@@ -125,7 +138,9 @@ export default function Kasir() {
           )
         })}
       </div>
-      <button type="button" className="balik" onClick={() => { if (coba(isiUlangContoh)) setTerakhir(null) }}>Kembalikan ke pesanan contoh</button>
-    </main>
+      {CONTOH
+        ? <button type="button" className="balik" onClick={async () => { if (await coba(isiUlangContoh)) setTerakhir(null) }}>Kembalikan ke pesanan contoh</button>
+        : <button type="button" className="balik" onClick={() => keluar()}>Keluar dari akun</button>}
+    </>
   )
 }

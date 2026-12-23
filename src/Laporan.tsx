@@ -7,7 +7,8 @@ import jamRamai from "@/figures/jam-ramai"
 import { angka, rupiah } from "./data"
 import { Gambar } from "./Gambar"
 import { HARI, JAM, KALI_SORE, MINGGU_INI, PENJUALAN, PESANAN_JAM, RATA_PORSI, RATA_UNTUNG } from "./data-laporan"
-import { usePesanan } from "./pesanan"
+import { useAntrean } from "./pesanan"
+import { CONTOH, useRuang } from "./server"
 
 const pekat = (v: number) => (v >= 16 ? 5 : v >= 12 ? 4 : v >= 9 ? 3 : v >= 6 ? 2 : 1)
 const PUNCAK = Math.max(...PESANAN_JAM.flat())
@@ -86,8 +87,30 @@ function LarisUntung() {
   )
 }
 
+/** Dihitung database dari pesanan yang lunas, lewat view penjualan_menu. */
+function Terjual() {
+  const { akses, terjual } = useRuang()
+  if (akses !== "petugas") return null
+  return (
+    <section aria-labelledby="h-terjual" className="terjual">
+      <h2 id="h-terjual">Pesanan yang masuk, 7 hari terakhir</h2>
+      {terjual.length ? (
+        <div className="gulir" tabIndex={0} role="region" aria-label="Tabel pesanan yang masuk">
+          <table>
+            <caption>Dihitung dari pesanan lunas di database. Modalnya simulasi.</caption>
+            <thead><tr><th scope="col">Menu</th><th scope="col">Porsi</th><th scope="col">Omzet</th><th scope="col">Untung</th></tr></thead>
+            <tbody>{terjual.map((t) => <tr key={t.menu_id}><th scope="row">{t.nama}</th><td>{t.porsi}</td><td>{angka(t.omzet)}</td><td>{angka(t.untung)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      ) : <p>Belum ada pesanan yang lunas minggu ini.</p>}
+    </section>
+  )
+}
+
 export default function Laporan() {
-  const semua = usePesanan()
+  const semua = useAntrean()
+  const { akses } = useRuang()
+  const boleh = CONTOH || akses === "petugas"
   const kini = new Date().toDateString()
   const lunas = semua.filter((p) => p.tahap === "lunas" && new Date(p.diubah).toDateString() === kini)
   const uang = lunas.reduce((s, p) => s + p.total, 0)
@@ -106,8 +129,10 @@ export default function Laporan() {
         <div><dt>Omzet minggu ini</dt><dd>{rupiah(MINGGU_INI.omzet)}</dd></div>
         <div><dt>Untung kotor</dt><dd>{rupiah(MINGGU_INI.untung)}</dd></div>
         <div><dt>Porsi terjual</dt><dd>{angka(MINGGU_INI.porsi)}</dd></div>
-        <div className="ringkas-kini"><dt>Hari ini, langsung dari kasir</dt><dd><RollingNumber value={uang} format={rupiah} /></dd><dd className="ringkas-ket">{lunas.length ? `${lunas.length} pesanan lunas` : "Belum ada pesanan yang lunas"}</dd></div>
+        <div className="ringkas-kini"><dt>Hari ini, langsung dari kasir</dt>{boleh ? <dd><RollingNumber value={uang} format={rupiah} /></dd> : null}<dd className="ringkas-ket">{!boleh ? <a href="#/kasir">Masuk sebagai petugas dulu</a> : lunas.length ? `${lunas.length} pesanan lunas` : "Belum ada pesanan yang lunas"}</dd></div>
       </dl>
+
+      <Terjual />
 
       <Paper stock="graph" tilt={false} className="lembar-laporan">
         <JamRamai />

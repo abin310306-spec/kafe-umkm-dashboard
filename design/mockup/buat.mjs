@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { chromium } from "playwright-core"
 
-const U = "http://localhost:5175/", di = (p) => fileURLToPath(new URL(p, import.meta.url))
+const U = "http://localhost:5175/?contoh", di = (p) => fileURLToPath(new URL(p, import.meta.url))
 const data = JSON.parse(readFileSync(di("../figma/plugin/code.js"), "utf8").match(/^const DATA = (.*)$/m)[1])
 const figur = (n) => { const f = data.figur.find((g) => g.n.endsWith(": " + n)); return `<svg viewBox="0 0 400 320" overflow="visible">${f.isi}</svg>` }
 const br = await chromium.launch({ channel: "chrome" }), S = {}

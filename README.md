@@ -22,7 +22,7 @@ A small web system for a neighbourhood coffee shop, styled after Toko Kopi Tuku.
    - Busy hours as a 3D figure for each day, with the full table next to it.
    - Every item plotted by how often it sells against its margin.
 
-The three screens share one order list, so an order sent from the menu shows up at the cashier right away, including in another tab of the same browser. The addresses are `#/`, `#/kasir` and `#/laporan`.
+The three screens share one order list, so an order sent from the menu shows up at the cashier right away, including in another tab of the same browser. With the database connected, it also works across devices. The addresses are `#/`, `#/kasir` and `#/laporan`.
 
 ## Out of scope for the first version
 
@@ -51,9 +51,11 @@ Download [`design/prototipe/kopi-tuku.html`](design/prototipe/kopi-tuku.html) an
 
 With `npm run dev` running, rebuild both with `node design/figma/buat.mjs` and then `node design/mockup/buat.mjs`. They use the Chrome already installed on the computer.
 
+The landscape slides for social media are in `design/threads/`. Rebuild them with `node design/threads/buat.mjs` while the dev server is running.
+
 ## How it is built
 
-- `src/`: React, TypeScript and Vite. Demo orders are kept in the browser's `localStorage`, so the menu works without a server.
+- `src/`: React, TypeScript and Vite. Without a server, demo orders are kept in the browser's `localStorage`. Add `?contoh` to the address to force this demo mode.
 - `src/figures/`: the 3D line drawings (the shop, all nine menu items, the till and the busy-hour pillars), drawn for this project on the Hairline engine.
 - `R/` (planned): base R scripts that generate the synthetic transactions, clean them and run the analysis. Output is JSON.
 
@@ -64,6 +66,15 @@ npm install
 npm run dev     # http://localhost:5175
 npm run build
 ```
+
+## Database
+
+Orders can be stored in Supabase (Postgres). The SQL is in `supabase/migrations/`.
+
+1. Copy `.env.example` to `.env.local` and fill in the project address and the publishable key.
+2. Create a user for the cashier in the Supabase dashboard, then add that user to the `petugas` table.
+
+Customers have no account. Each order is opened with a random key that only their phone has. Only users listed in `petugas` can read the queue and move orders, and the database enforces this with row level security. Prices are checked on the server and stored with each order. The cost figures behind the profit numbers are simulated.
 
 ## Look
 

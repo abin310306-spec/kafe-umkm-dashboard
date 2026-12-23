@@ -5,6 +5,7 @@ import { Receipt, ReceiptFooter, ReceiptHeader, ReceiptLine, ReceiptLines } from
 import { RollingNumber } from "@/components/ui/rolling-number"
 import { angka, rupiah } from "./data"
 import { jam, menuDari, TAHAP, type Item, type Pesanan, type Tahap } from "./pesanan"
+import { CONTOH } from "./server"
 import type { Keranjang } from "./useKeranjang"
 
 export const KATA_TAHAP: Record<Tahap, string> = { baru: "Masuk ke kasir", dibuat: "Lagi dibuat", diantar: "Sudah diantar", lunas: "Lunas" }
@@ -14,7 +15,7 @@ export function DaftarItem({ item }: { item: Item[] }) {
     <ReceiptLines>
       {item.map((i) => (
         <div key={i.id}>
-          <ReceiptLine qty={i.jumlah} price={angka(i.jumlah * (menuDari(i.id)?.harga ?? 0))}>{menuDari(i.id)?.nama ?? "Menu lama"}</ReceiptLine>
+          <ReceiptLine qty={i.jumlah} price={angka(i.jumlah * (i.harga ?? menuDari(i.id)?.harga ?? 0))}>{menuDari(i.id)?.nama ?? "Menu lama"}</ReceiptLine>
           {i.catatan ? <dd className="struk-catatan">{i.catatan}</dd> : null}
         </div>
       ))}
@@ -94,7 +95,7 @@ export function Struk({ k, meja }: { k: Keranjang; meja: string }) {
           <Galat k={k} />
           <Ubah p={p} k={k} jaga={jaga} />
           <Berjalan k={k} jaga={jaga} kecuali={p.no} />
-          <ReceiptFooter>Konsep tidak resmi. Pesanan cuma tersimpan di browser ini.</ReceiptFooter>
+          <ReceiptFooter>{CONTOH ? "Konsep tidak resmi. Pesanan cuma tersimpan di browser ini." : "Konsep tidak resmi. Kopinya tidak benar-benar dibuat, jadi jangan bayar."}</ReceiptFooter>
         </Receipt>
       )
     }

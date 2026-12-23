@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { build } from "vite"
 
+// Prototipe selalu pakai pesanan contoh, tidak menyentuh server.
+process.env.VITE_SUPABASE_URL = process.env.VITE_SUPABASE_KEY = ""
 const di = (p) => new URL(p, import.meta.url)
 const { output } = await build({
   root: fileURLToPath(di("../../")), logLevel: "error",

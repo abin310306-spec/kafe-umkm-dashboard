@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs"
 import { chromium } from "playwright-core"
 import { keSvg } from "./svg.mjs"
 
-const di = (p) => new URL(p, import.meta.url), U = "http://localhost:5175/", foto = process.argv[2]
+const di = (p) => new URL(p, import.meta.url), U = "http://localhost:5175/?contoh", foto = process.argv[2]
 const br = await chromium.launch({ channel: "chrome" }), baca = readFileSync(di("baca.js"), "utf8")
 const hasil = {}
 const PERAN = (w) => ({ 'nav a[href="#/"]': `${w} Menu`, 'nav a[href="#/kasir"]': `${w} Kasir`, 'nav a[href="#/laporan"]': `${w} Laporan` })

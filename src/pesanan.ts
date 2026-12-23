@@ -1,13 +1,14 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 
 import { MENU, type Menu } from "./data"
+import { CONTOH, kirimKeServer, pindahDiServer, tarikDariServer, usePunyaku, useRuang } from "./server"
 
 /** Urutan hidup satu pesanan. Kasir yang memindahkan, pelanggan dan laporan ikut membaca. */
 export const TAHAP = ["baru", "dibuat", "diantar", "lunas"] as const
 export type Tahap = (typeof TAHAP)[number]
 
-export type Item = { id: string; jumlah: number; catatan: string }
-export type Pesanan = { no: number; meja: string; item: Item[]; total: number; masuk: number; tahap: Tahap; diubah: number }
+export type Item = { id: string; jumlah: number; catatan: string; harga?: number }
+export type Pesanan = { no: number; kunci?: string; meja: string; item: Item[]; total: number; masuk: number; tahap: Tahap; diubah: number }
 
 const KUNCI = "kopi-tuku-konsep:pesanan"
 const MENIT = 60_000
@@ -66,29 +67,37 @@ function langganan(f: () => void) {
   return () => { pendengar.delete(f); window.removeEventListener("storage", lain) }
 }
 
-export const usePesanan = () => useSyncExternalStore(langganan, baca)
+const useContoh = () => useSyncExternalStore(langganan, baca)
+/** Pesanan milik HP ini. */
+export const usePesanan = CONTOH ? useContoh : usePunyaku
+/** Semua pesanan, untuk kasir dan pemilik. */
+export const useAntrean = CONTOH ? useContoh : () => useRuang().antrean
 
-export function tambahPesanan(meja: string, item: Item[]): Pesanan {
+/** `kunci` harus sama waktu mengirim ulang isi yang sama, supaya server tidak mencatatnya dua kali. */
+export async function tambahPesanan(kunci: string, meja: string, item: Item[]): Promise<Pesanan> {
+  if (!CONTOH) return kirimKeServer(kunci, meja, item, hitung(item))
   const lama = baca(), t = Date.now()
   const p: Pesanan = { no: Math.max(16, ...lama.map((x) => x.no)) + 1, meja, item, total: hitung(item), masuk: t, tahap: "baru", diubah: t }
   simpan([...lama, p])
   return p
 }
 /** Pindah hanya kalau tahapnya masih sama dengan yang dilihat kasir. false artinya sudah didahului layar lain. */
-export function pindahTahap(no: number, dari: Tahap, ke: Tahap): boolean {
+export async function pindahTahap(no: number, dari: Tahap, ke: Tahap): Promise<boolean> {
+  if (!CONTOH) return pindahDiServer(no, dari, ke)
   const lama = baca()
   if (lama.find((p) => p.no === no)?.tahap !== dari) return false
   simpan(lama.map((p) => (p.no === no ? { ...p, tahap: ke, diubah: Date.now() } : p)))
   return true
 }
 /** Pelanggan hanya bisa menarik pesanan yang belum mulai dibuat. */
-export function tarikPesanan(no: number): Pesanan | null {
+export async function tarikPesanan(no: number): Promise<Pesanan | null> {
+  if (!CONTOH) return tarikDariServer(no)
   const p = baca().find((x) => x.no === no)
   if (p?.tahap !== "baru") return null
   simpan(baca().filter((x) => x.no !== no))
   return p
 }
-export const isiUlangContoh = () => simpan(contoh())
+export const isiUlangContoh = async () => simpan(contoh())
 
 /** Waktu sekarang, diperbarui tiap 20 detik untuk hitungan menit. */
 export function useSekarang() {
